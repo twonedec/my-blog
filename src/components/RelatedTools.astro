@@ -1,0 +1,150 @@
+---
+interface Props {
+  currentSlug?: 'parental-leave' | 'annual-leave' | '4insur' | 'growth';
+  title?: string;
+}
+
+const {
+  currentSlug,
+  title = currentSlug ? '다른 계산기도 바로 써보세요' : '계산기 모음',
+} = Astro.props;
+
+const allTools = [
+  {
+    slug: 'parental-leave',
+    href: '/tools/parental-leave/',
+    badge: '육아·직장',
+    title: '2026 육아휴직 & 단축근무 급여 계산기',
+    desc: '일반 육아휴직(최대 250만·사후지급금 폐지), 6+6 부모휴직(최대 450만), 단축근무 실수령액을 자동 계산합니다.',
+  },
+  {
+    slug: 'annual-leave',
+    href: '/tools/annual-leave/',
+    badge: '직장인',
+    title: '2026 연차수당 & 미사용 연차 계산기',
+    desc: '통상임금 기준 1일 통상임금, 시간급, 미사용 연차수당(세전·세후) 및 입사일 기준 발생일수를 계산합니다.',
+  },
+  {
+    slug: '4insur',
+    href: '/tools/4insur/',
+    badge: '직장인',
+    title: '4대보험 & 월급 실수령액 계산기',
+    desc: '2026년 최신 요율(국민연금 9.5%, 건보 7.19%)로 4대보험 공제액과 실수령액을 계산합니다.',
+  },
+  {
+    slug: 'growth',
+    href: '/tools/growth/',
+    badge: '육아',
+    title: '아이 키·몸무게 성장 백분위 계산기',
+    desc: '질병관리청·대한소아청소년과학회 2017 공식 성장도표(LMS) 기준으로 또래 백분위를 계산합니다.',
+  },
+];
+
+const tools = currentSlug
+  ? allTools.filter((t) => t.slug !== currentSlug)
+  : allTools;
+---
+
+<section class="related-tools-wrap" aria-label="관련 계산기">
+  <div class="rt-header">
+    <span class="rt-eyebrow">DADANOTE TOOLS</span>
+    <h2 class="rt-title">{title}</h2>
+  </div>
+  <div class={`rt-grid ${tools.length === 3 ? 'cols-3' : 'cols-2'}`}>
+    {tools.map((t) => (
+      <a href={t.href} class="rt-card">
+        <span class="rt-badge">{t.badge}</span>
+        <h3 class="rt-card-title">{t.title}</h3>
+        <p class="rt-card-desc">{t.desc}</p>
+        <span class="rt-link">바로 계산하기 →</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+.related-tools-wrap {
+  margin: 40px 0 24px;
+}
+.rt-header {
+  margin-bottom: 18px;
+}
+.rt-eyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.rt-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.rt-grid {
+  display: grid;
+  gap: 16px;
+}
+.rt-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.rt-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 780px) {
+  .rt-grid.cols-2,
+  .rt-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+.rt-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px oklch(0.15 0.01 85 / .03);
+  transition: border-color .15s, transform .15s;
+}
+.rt-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+.rt-badge {
+  align-self: flex-start;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.rt-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.rt-card-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 14px;
+  flex: 1;
+}
+.rt-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+</style>
