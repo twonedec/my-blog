@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
 
-const pageTitle = "2026 연차수당 & 미사용 연차 계산기 — 다다노트";
+const pageTitle = "2026 연차수당 & 미사용 연차 계산기";
 const pageDesc = "2026년 최신 근로기준법 기준 통상임금 기반 1일 통상임금, 시간당 통상임금, 미사용 연차수당(세전·세후)을 1초 만에 자동 계산합니다. 입사일 기준 연차 발생일수 계산기 및 근로기준법 가이드 수록.";
 ---
 
@@ -2180,7 +2180,7 @@ btnCopyResult.addEventListener('click', async () => {
   const baseNet = compBaseNet.textContent || '0';
   const totalNet = compTotalNet.textContent || '0';
 
-  const copyText = `[다다노트 2026 연차수당 계산 결과]
+  const copyText = `[2026 연차수당 계산 결과]
 • 월 기본 통상임금: ${salary}원
 • 1일 통상임금(8h): ${daily}원 (시급 ${hourly}원)
 • 미사용 연차: ${days}일

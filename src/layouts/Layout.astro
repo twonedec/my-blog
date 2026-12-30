@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = "다다노트 실용 계산기 모음 — 육아휴직 급여, 연차수당, 4대보험 실수령액, 아이 성장 백분위 계산기",
+  description = "2026년 최신 기준을 반영한 실용 계산기 모음 — 육아휴직 급여, 연차수당, 4대보험 실수령액, 아이 성장 백분위 계산기",
   ogImage,
 } = Astro.props;
 
@@ -57,7 +57,7 @@ const isHome = pathname === '/';
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "다다노트 계산기",
+    "name": "실용 계산기",
     "url": Astro.site?.href,
     "description": description
   })} />
@@ -73,17 +73,8 @@ const isHome = pathname === '/';
 </head>
 <body>
 
-  <!-- Cursor -->
-  <div id="cursor-dot"  aria-hidden="true"></div>
-  <div id="cursor-ring" aria-hidden="true"></div>
-
   <!-- Navigation -->
   <header class="site-nav">
-    <a href="/" class="nav-brand">
-      <span class="nav-mark">d</span>
-      <span class="nav-name-ko">다다노트</span>
-      <span class="nav-name-en">&ensp;— Tools</span>
-    </a>
     <nav class="nav-links" aria-label="계산기 메뉴">
       <a href="/" class={isHome ? 'current' : ''} aria-current={isHome ? 'page' : undefined}>홈</a>
       {navTools.map(t => (
@@ -96,18 +87,6 @@ const isHome = pathname === '/';
         </a>
       ))}
     </nav>
-    <div class="nav-right">
-      <span id="nav-season" style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)"></span>
-    </div>
-    <script>
-      (function() {
-        const m = new Date().getMonth() + 1;
-        const y = new Date().getFullYear();
-        const s = m >= 3 && m <= 5 ? '봄' : m >= 6 && m <= 8 ? '여름' : m >= 9 && m <= 11 ? '가을' : '겨울';
-        const el = document.getElementById('nav-season');
-        if (el) el.textContent = s + ' ' + y;
-      })();
-    </script>
     <button class="nav-hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span><span></span>
     </button>
@@ -128,72 +107,16 @@ const isHome = pathname === '/';
     <slot />
   </main>
 
-  <!-- Cookie Banner -->
-  <div id="cookie-banner" role="dialog" aria-label="쿠키 사용 안내" style="display:none">
-    <p>이 사이트는 Google Analytics 방문 통계 수집을 위해 쿠키를 사용합니다. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>을 참고하세요.</p>
-    <div class="cookie-btns">
-      <button id="cookie-accept">동의합니다</button>
-      <button id="cookie-decline">거부합니다</button>
-    </div>
-  </div>
-
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="footer-brand">
-      <div class="brand">
-        <span class="nav-mark" style="width:24px;height:24px;font-size:14px">d</span>
-        <span>다다노트</span>
-      </div>
-      <p class="colophon">생활에 필요한 실용 계산기 모음.<br>다다노트.</p>
-    </div>
-    <div>
-      <h6>계산기</h6>
-      <ul>
-        {navTools.map(t => (
-          <li><a href={t.href}>{t.label}</a></li>
-        ))}
-      </ul>
-    </div>
-    <div>
-      <h6>Site</h6>
-      <ul>
-        <li><a href="/privacy/">Privacy</a></li>
-      </ul>
-    </div>
-    <div class="footer-copy">
-      <span>© {new Date().getFullYear()} 다다노트. All rights reserved.</span>
-      <span>Built on Astro</span>
-    </div>
+    <ul class="footer-links">
+      {navTools.map(t => (
+        <li><a href={t.href}>{t.label}</a></li>
+      ))}
+    </ul>
   </footer>
 
   <script>
-    /* ── Custom Cursor ── */
-    const dot  = document.getElementById('cursor-dot');
-    const ring = document.getElementById('cursor-ring');
-
-    if (dot && ring && window.matchMedia('(pointer: fine)').matches) {
-      let mx = -100, my = -100, rx = -100, ry = -100;
-
-      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-      document.addEventListener('mousedown', () => document.body.classList.add('cursor-active'));
-      document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-active'));
-
-      document.querySelectorAll('a, button, [role="button"], .card, .rt-card, .tool-card').forEach(el => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-      });
-
-      (function animCursor() {
-        rx += (mx - rx) * 0.12;
-        ry += (my - ry) * 0.12;
-        dot.style.left  = mx + 'px';
-        dot.style.top   = my + 'px';
-        ring.style.left = rx + 'px';
-        ring.style.top  = ry + 'px';
-        requestAnimationFrame(animCursor);
-      })();
-    }
-
     /* ── Scroll Reveal ── */
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -204,28 +127,6 @@ const isHome = pathname === '/';
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    /* ── Cookie Banner ── */
-    const banner = document.getElementById('cookie-banner');
-    if (banner && !localStorage.getItem('cookie-consent')) {
-      banner.style.display = 'flex';
-      document.getElementById('cookie-accept')?.addEventListener('click', () => {
-        localStorage.setItem('cookie-consent', 'accepted');
-        banner.style.animation = 'none';
-        banner.style.opacity = '0';
-        banner.style.transform = 'translateX(-50%) translateY(16px)';
-        banner.style.transition = 'opacity .3s, transform .3s';
-        setTimeout(() => banner.remove(), 350);
-      });
-      document.getElementById('cookie-decline')?.addEventListener('click', () => {
-        localStorage.setItem('cookie-consent', 'declined');
-        banner.style.animation = 'none';
-        banner.style.opacity = '0';
-        banner.style.transform = 'translateX(-50%) translateY(16px)';
-        banner.style.transition = 'opacity .3s, transform .3s';
-        setTimeout(() => banner.remove(), 350);
-      });
-    }
 
     /* ── Mobile hamburger ── */
     const btn   = document.getElementById('hamburger');

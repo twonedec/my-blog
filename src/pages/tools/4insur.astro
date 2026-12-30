@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
 
-const pageTitle = "2026 4대보험 & 월급 실수령액 계산기 — 다다노트";
+const pageTitle = "2026 4대보험 & 월급 실수령액 계산기";
 const pageDesc = "2026년 최신 인상 요율(국민연금 9.5%, 건강보험 7.19%)과 비과세 식대 20만 원, 부양가족 공제, 육아휴직 복직자 감면까지 한눈에 계산하는 간편 실수령액 계산기";
 ---
 
@@ -310,7 +310,7 @@ const pageDesc = "2026년 최신 인상 요율(국민연금 9.5%, 건강보험 7
       <!-- ═════════════════════════════════════════════════════════════
            [개선 4] 우측 추천 사이드바 (데스크톱 Sticky / 모바일 하단)
            ═════════════════════════════════════════════════════════════ -->
-      <aside class="sidebar-recommend-wrap" aria-label="다다노트 다른 계산기">
+      <aside class="sidebar-recommend-wrap" aria-label="다른 계산기">
         <div class="sidebar-panel">
           <div class="sidebar-head">
             <h3><span>🧮</span> 다른 계산기 모음</h3>
@@ -1552,7 +1552,7 @@ copyBtn?.addEventListener('click', () => {
   const insurTot = amtInsurTotal?.textContent || '';
   const taxTot = fmt(parseNum(amtIncomeTax?.textContent || '0') + parseNum(amtLocalTax?.textContent || '0'));
 
-  const text = `[다다노트 2026 실수령액 계산 결과]\n• 세전 월급: ${gross}\n• 예상 실수령액: ${net}원\n• 총 공제액: ${totalDed}\n  - 4대보험: ${insurTot}원\n  - 세금(소득세+지방세): ${taxTot}원\n\n👉 계산기 바로가기: https://dadanote.net/tools/4insur/`;
+  const text = `[2026 실수령액 계산 결과]\n• 세전 월급: ${gross}\n• 예상 실수령액: ${net}원\n• 총 공제액: ${totalDed}\n  - 4대보험: ${insurTot}원\n  - 세금(소득세+지방세): ${taxTot}원\n\n👉 계산기 바로가기: https://dadanote.net/tools/4insur/`;
 
   navigator.clipboard.writeText(text).then(() => {
     if (copyToast) {

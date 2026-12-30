@@ -1,19 +1,18 @@
 ---
-// 쿠팡 파트너스 다이나믹 배너 HTML 코드를 아래 상수에 붙여넣으면
-// 모든 계산기 페이지 및 메인 화면에 배너 + 공정위 문구가 자동 활성화됩니다.
-// 비어 있는 동안에는 화면에 아무것도 렌더링되지 않습니다.
-const COUPANG_BANNER_HTML = "";
-const hasBanner = COUPANG_BANNER_HTML.trim().length > 0;
+// 쿠팡 파트너스 다이나믹 캐러셀 배너 (고객 관심 기반 추천, 680x140)
 ---
 
-{hasBanner && (
-  <aside class="coupang-banner-wrap" aria-label="쿠팡 파트너스 추천 상품">
-    <div class="coupang-banner-inner" set:html={COUPANG_BANNER_HTML} />
-    <p class="coupang-disclosure">
-      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-    </p>
-  </aside>
-)}
+<aside class="coupang-banner-wrap" aria-label="쿠팡 파트너스 추천 상품">
+  <div class="coupang-banner-inner">
+    <script is:inline src="https://ads-partners.coupang.com/g.js"></script>
+    <script is:inline>
+      new PartnersCoupang.G({"id":1074576,"template":"carousel","trackingCode":"AF9281240","width":"680","height":"140","tsource":""});
+    </script>
+  </div>
+  <p class="coupang-disclosure">
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </p>
+</aside>
 
 <style>
 .coupang-banner-wrap {
@@ -22,14 +21,19 @@ const hasBanner = COUPANG_BANNER_HTML.trim().length > 0;
   padding: 20px 16px 14px;
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
   text-align: center;
+  box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
 }
 .coupang-banner-inner {
   display: flex;
   justify-content: center;
   align-items: center;
+  max-width: 100%;
   overflow-x: auto;
+}
+:global(.coupang-banner-inner iframe) {
+  max-width: 100%;
 }
 .coupang-disclosure {
   margin-top: 10px;
