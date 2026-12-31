@@ -1,6 +1,8 @@
 ---
+import { TOOLS } from '../data/tools';
+
 interface Props {
-  currentSlug?: 'parental-leave' | 'annual-leave' | '4insur' | 'growth';
+  currentSlug?: string;
   title?: string;
 }
 
@@ -9,48 +11,30 @@ const {
   title = currentSlug ? '다른 계산기도 바로 써보세요' : '계산기 모음',
 } = Astro.props;
 
-const allTools = [
-  {
-    slug: 'parental-leave',
-    href: '/tools/parental-leave/',
-    badge: '육아·직장',
-    title: '2026 육아휴직 & 단축근무 급여 계산기',
-    desc: '일반 육아휴직(최대 250만·사후지급금 폐지), 6+6 부모휴직(최대 450만), 단축근무 실수령액을 자동 계산합니다.',
-  },
-  {
-    slug: 'annual-leave',
-    href: '/tools/annual-leave/',
-    badge: '직장인',
-    title: '2026 연차수당 & 미사용 연차 계산기',
-    desc: '통상임금 기준 1일 통상임금, 시간급, 미사용 연차수당(세전·세후) 및 입사일 기준 발생일수를 계산합니다.',
-  },
-  {
-    slug: '4insur',
-    href: '/tools/4insur/',
-    badge: '직장인',
-    title: '4대보험 & 월급 실수령액 계산기',
-    desc: '2026년 최신 요율(국민연금 9.5%, 건보 7.19%)로 4대보험 공제액과 실수령액을 계산합니다.',
-  },
-  {
-    slug: 'growth',
-    href: '/tools/growth/',
-    badge: '육아',
-    title: '아이 키·몸무게 성장 백분위 계산기',
-    desc: '질병관리청·대한소아청소년과학회 2017 공식 성장도표(LMS) 기준으로 또래 백분위를 계산합니다.',
-  },
-];
+const currentTool = currentSlug ? TOOLS.find((t) => t.slug === currentSlug) : undefined;
+const candidates = currentSlug ? TOOLS.filter((t) => t.slug !== currentSlug) : TOOLS;
 
-const tools = currentSlug
-  ? allTools.filter((t) => t.slug !== currentSlug)
-  : allTools;
+// 같은 카테고리 우선 정렬 후 최대 4개 표시
+const sorted = currentTool
+  ? [...candidates].sort((a, b) => {
+      const am = a.category === currentTool.category ? 0 : 1;
+      const bm = b.category === currentTool.category ? 0 : 1;
+      return am - bm;
+    })
+  : candidates;
+
+const tools = sorted.slice(0, 4);
 ---
 
 <section class="related-tools-wrap" aria-label="관련 계산기">
   <div class="rt-header">
-    <span class="rt-eyebrow">UTILITY TOOLS</span>
-    <h2 class="rt-title">{title}</h2>
+    <div>
+      <span class="rt-eyebrow">UTILITY TOOLS</span>
+      <h2 class="rt-title">{title}</h2>
+    </div>
+    <a href="/tools/" class="rt-more">전체 계산기 보기 →</a>
   </div>
-  <div class={`rt-grid ${tools.length === 3 ? 'cols-3' : 'cols-2'}`}>
+  <div class="rt-grid cols-2">
     {tools.map((t) => (
       <a href={t.href} class="rt-card">
         <span class="rt-badge">{t.badge}</span>
@@ -67,7 +51,21 @@ const tools = currentSlug
   margin: 40px 0 24px;
 }
 .rt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
   margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.rt-more {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.rt-more:hover {
+  text-decoration: underline;
 }
 .rt-eyebrow {
   display: inline-block;
@@ -93,12 +91,8 @@ const tools = currentSlug
 .rt-grid.cols-2 {
   grid-template-columns: repeat(2, 1fr);
 }
-.rt-grid.cols-3 {
-  grid-template-columns: repeat(3, 1fr);
-}
 @media (max-width: 780px) {
-  .rt-grid.cols-2,
-  .rt-grid.cols-3 {
+  .rt-grid.cols-2 {
     grid-template-columns: 1fr;
   }
 }

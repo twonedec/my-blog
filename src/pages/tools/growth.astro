@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
 import lmsData from '../../data/growth-lms.json';
 
 const pageTitle = "아이 키·몸무게 성장 백분위 계산기";
@@ -167,6 +168,7 @@ const pageDesc = "질병관리청·대한소아청소년과학회 2017 소아청
       </div>
     </section>
 
+    <CoupangMatched group="growth" />
     <CoupangBanner />
 
     <!-- 접었다 펴는 가이드 아코디언 -->

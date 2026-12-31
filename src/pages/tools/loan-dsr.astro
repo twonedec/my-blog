@@ -1,0 +1,366 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "대출 이자·상환방식 비교 & DSR 한도 계산기";
+const pageDesc = "대출금액·금리·기간별 원리금균등, 원금균등, 만기일시 상환 총 이자와 중도상환수수료, 연소득 기준 DSR 추가 대출 한도를 한 번에 비교합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">대출 이자 &amp; DSR 한도</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 3대 상환방식 비교 · DSR 40%/50% 한도 추정</div>
+      <h1 class="calc-title">대출 이자·상환방식 비교 &amp; DSR 한도 계산기</h1>
+      <p class="calc-subtitle">
+        <strong>원리금균등 · 원금균등 · 만기일시</strong> 총 이자 차이와 1년 후 중도상환수수료,
+        내 연소득으로 가능한 <strong>DSR 추가 대출 한도</strong>를 한 번에 확인하세요.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">빠른 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="mortgage">주담대 3억 (30년 · 4.2%)</button>
+      <button type="button" class="preset-btn" data-preset="jeonse">전세대출 2억 (2년 · 3.8%)</button>
+      <button type="button" class="preset-btn" data-preset="credit">신용대출 5천만 (5년 · 5.5%)</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">1. 대출 조건 입력 (상환방식 비교)</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="loan-amount">대출 원금 <span class="kor-hint" id="loan-kor">(3억원)</span></label>
+          <div class="unit-box">
+            <input type="text" id="loan-amount" class="h-input" value="30,000" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="loan-rate">연 이자율</label>
+          <div class="unit-box">
+            <input type="number" id="loan-rate" class="h-input" value="4.2" min="0.1" max="25" step="0.1" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="loan-years">대출 기간</label>
+          <div class="unit-box">
+            <input type="number" id="loan-years" class="h-input" value="30" min="1" max="50" step="1" />
+            <span class="unit">년</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="prepay-rate">중도상환수수료율 (예시)</label>
+          <div class="unit-box">
+            <input type="number" id="prepay-rate" class="h-input" value="0.7" min="0" max="3" step="0.1" />
+            <span class="unit">%</span>
+          </div>
+          <span class="hint">1년 후 전액 상환(잔여기간 비례·3년 면제 가정) 예시 산출</span>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-20">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>상환 방식</th>
+              <th>첫 달 상환액</th>
+              <th>총 이자</th>
+              <th>총 상환액</th>
+              <th>1년 후 중도상환수수료(예시)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best-row">
+              <td><strong>원금균등</strong><span class="mini-tag">이자 최소</span></td>
+              <td id="ep-first">-</td>
+              <td id="ep-int">-</td>
+              <td id="ep-tot">-</td>
+              <td id="ep-fee">-</td>
+            </tr>
+            <tr>
+              <td><strong>원리금균등</strong><span class="mini-tag blue">매달 동일</span></td>
+              <td id="epi-first">-</td>
+              <td id="epi-int">-</td>
+              <td id="epi-tot">-</td>
+              <td id="epi-fee">-</td>
+            </tr>
+            <tr>
+              <td><strong>만기일시</strong></td>
+              <td id="b-first">-</td>
+              <td id="b-int">-</td>
+              <td id="b-tot">-</td>
+              <td id="b-fee">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="calc-card">
+      <h2 class="panel-title">2. DSR 추가 대출 한도 추정</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="annual-income">연소득 (세전)</label>
+          <div class="unit-box">
+            <input type="text" id="annual-income" class="h-input" value="6,000" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="existing-debt">기존 대출 연 원리금 상환액</label>
+          <div class="unit-box">
+            <input type="text" id="existing-debt" class="h-input" value="0" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="dsr-limit">DSR 규제 기준</label>
+          <select id="dsr-limit" class="h-select">
+            <option value="0.4" selected>DSR 40% (1금융권 기본)</option>
+            <option value="0.5">DSR 50% (2금융권 등)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label>기준 금리·기간</label>
+          <div class="readonly-box" id="dsr-ref">연 4.2% · 30년 (원리금균등)</div>
+          <span class="hint">위 1번의 이자율·기간을 기준으로 역산합니다.</span>
+        </div>
+      </div>
+
+      <div class="dsr-result-grid">
+        <div class="dsr-box">
+          <span class="res-eyebrow">연간 총 허용 상환액</span>
+          <strong id="dsr-cap">0원</strong>
+        </div>
+        <div class="dsr-box">
+          <span class="res-eyebrow">연간 추가 상환 여력</span>
+          <strong id="dsr-avail">0원</strong>
+        </div>
+        <div class="dsr-box primary">
+          <span class="res-eyebrow">추가 대출 가능 한도 (추정)</span>
+          <strong id="dsr-max-loan">0원</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>상환방식 &amp; DSR 자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 원금균등 vs 원리금균등 중 어떤 게 유리한가요?</summary>
+          <p>총 이자 비용은 초반에 원금을 많이 갚는 <strong>원금균등</strong>이 항상 더 적습니다. 다만 초기 월 상환 부담을 줄이고 매달 일정하게 지출 계획을 세우고 싶다면 <strong>원리금균등</strong>이 유리합니다.</p>
+        </details>
+        <details>
+          <summary>Q. 실제 은행 한도는 왜 계산 결과보다 적게 나올 수 있나요?</summary>
+          <p>은행 심사에서는 스트레스 DSR 가산금리가 적용될 수 있으며, 담보인정비율(LTV), 신용점수, 주택 지역 규제 등 추가 조건이 반영됩니다.</p>
+        </details>
+        <details>
+          <summary>Q. 중도상환수수료는 언제 면제되나요?</summary>
+          <p>일반적으로 대출 실행일로부터 3년이 지나면 면제되며, 그 이전에는 남은 일수에 비례해 줄어듭니다. 위 표는 실행 1년 후 전액 상환(잔여 2/3 비례) 기준 예시입니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="finance" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="loan-dsr" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const parseNum = (v: string) => Math.max(0, Number(String(v).replace(/[^0-9.]/g, '')) || 0);
+  const fmtMan = (won: number) => {
+    const man = Math.round(won / 10_000);
+    if (man >= 10_000) {
+      const eok = Math.floor(man / 10_000);
+      const rest = man % 10_000;
+      return rest > 0 ? `${eok}억 ${rest.toLocaleString('ko-KR')}만원` : `${eok}억원`;
+    }
+    return `${man.toLocaleString('ko-KR')}만원`;
+  };
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+
+  function update() {
+    const man = parseNum(($('loan-amount') as HTMLInputElement).value);
+    const P = man * 10_000;
+    const annualRate = Math.max(0.01, Number(($('loan-rate') as HTMLInputElement).value) || 4.2);
+    const years = Math.max(1, Number(($('loan-years') as HTMLInputElement).value) || 30);
+    const prepayRate = Math.max(0, Number(($('prepay-rate') as HTMLInputElement).value) || 0) / 100;
+
+    $('loan-kor').textContent = `(${fmtMan(P)})`;
+
+    const r = annualRate / 100 / 12;
+    const n = years * 12;
+
+    // 1. 원리금균등
+    const factor = Math.pow(1 + r, n);
+    const epiMonthly = (P * r * factor) / (factor - 1);
+    const epiTotal = epiMonthly * n;
+    const epiInterest = epiTotal - P;
+    const epiBal12 = n > 12 ? P * (Math.pow(1 + r, n) - Math.pow(1 + r, 12)) / (Math.pow(1 + r, n) - 1) : 0;
+
+    // 2. 원금균등
+    const principalMonthly = P / n;
+    const epFirst = principalMonthly + P * r;
+    const epInterest = (P * r * (n + 1)) / 2;
+    const epTotal = P + epInterest;
+    const epBal12 = n > 12 ? P - principalMonthly * 12 : 0;
+
+    // 3. 만기일시
+    const bMonthly = P * r;
+    const bInterest = bMonthly * n;
+    const bTotal = P + bInterest;
+
+    const feeRatio = years > 1 ? Math.min(1, Math.max(0, (Math.min(years, 3) - 1) / Math.min(years, 3))) : 0;
+
+    $('ep-first').textContent = fmt(epFirst);
+    $('ep-int').textContent = fmt(epInterest);
+    $('ep-tot').textContent = fmtMan(epTotal);
+    $('ep-fee').textContent = fmt(epBal12 * prepayRate * feeRatio);
+
+    $('epi-first').textContent = fmt(epiMonthly);
+    $('epi-int').textContent = fmt(epiInterest);
+    $('epi-tot').textContent = fmtMan(epiTotal);
+    $('epi-fee').textContent = fmt(epiBal12 * prepayRate * feeRatio);
+
+    $('b-first').textContent = fmt(bMonthly);
+    $('b-int').textContent = fmt(bInterest);
+    $('b-tot').textContent = fmtMan(bTotal);
+    $('b-fee').textContent = fmt(P * prepayRate * feeRatio);
+
+    // DSR 역산
+    const income = parseNum(($('annual-income') as HTMLInputElement).value) * 10_000;
+    const existing = parseNum(($('existing-debt') as HTMLInputElement).value) * 10_000;
+    const dsrRatio = Number(($('dsr-limit') as HTMLSelectElement).value) || 0.4;
+
+    const annualCap = income * dsrRatio;
+    const annualAvail = Math.max(0, annualCap - existing);
+    const monthlyAvail = annualAvail / 12;
+    const maxLoan = monthlyAvail > 0 ? monthlyAvail * ((factor - 1) / (r * factor)) : 0;
+
+    $('dsr-ref').textContent = `연 ${annualRate.toFixed(1)}% · ${years}년 (원리금균등)`;
+    $('dsr-cap').textContent = fmtMan(annualCap);
+    $('dsr-avail').textContent = fmtMan(annualAvail);
+    $('dsr-max-loan').textContent = fmtMan(maxLoan);
+  }
+
+  ['loan-amount', 'annual-income', 'existing-debt'].forEach((id) => {
+    const el = $(id) as HTMLInputElement;
+    el.addEventListener('input', update);
+    el.addEventListener('blur', () => {
+      const v = parseNum(el.value);
+      el.value = v ? v.toLocaleString('ko-KR') : '0';
+    });
+  });
+  ['loan-rate', 'loan-years', 'prepay-rate', 'dsr-limit'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (man: number, yr: number, rt: number) => {
+        ($('loan-amount') as HTMLInputElement).value = man.toLocaleString('ko-KR');
+        ($('loan-years') as HTMLInputElement).value = String(yr);
+        ($('loan-rate') as HTMLInputElement).value = String(rt);
+        update();
+      };
+      if (p === 'mortgage') setP(30_000, 30, 4.2);
+      if (p === 'jeonse') setP(20_000, 2, 3.8);
+      if (p === 'credit') setP(5_000, 5, 5.5);
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+
+.calc-header { margin-bottom: 24px; }
+.calc-badge {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft);
+  color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px;
+}
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn {
+  appearance: none; border: 1px solid var(--line); background: var(--bg-elev);
+  color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px;
+  border-radius: 9999px; cursor: pointer; transition: all .15s;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.calc-card {
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
+}
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 18px; }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .input-grid, .dsr-result-grid { grid-template-columns: 1fr; } }
+
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.kor-hint { color: var(--accent); font-weight: 700; }
+.hint { font-size: 11.5px; color: var(--muted); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select {
+  width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums;
+}
+.unit-box .h-input { padding-right: 46px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.readonly-box {
+  height: 42px; padding: 0 12px; border: 1px dashed var(--line); border-radius: 10px;
+  display: flex; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--ink-2); background: var(--bg);
+}
+
+.mt-20 { margin-top: 22px; }
+.table-wrap { overflow-x: auto; }
+.comp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.comp-table th, .comp-table td { padding: 12px 10px; border: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.comp-table th:first-child, .comp-table td:first-child { text-align: left; }
+.comp-table th { background: var(--bg); color: var(--ink); font-weight: 700; }
+.comp-table .best-row { background: rgba(37, 99, 235, .04); }
+.mini-tag {
+  display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; padding: 2px 6px;
+  border-radius: 9999px; background: #dcfce7; color: #166534;
+}
+.mini-tag.blue { background: var(--accent-soft); color: var(--accent); }
+
+.dsr-result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+.dsr-box {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.dsr-box.primary { background: var(--accent-soft); border-color: var(--accent); }
+.res-eyebrow { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.dsr-box strong { font-size: 20px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dsr-box.primary strong { color: var(--accent); }
+
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+</style>

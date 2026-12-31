@@ -1,0 +1,296 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "2026 알바 주휴수당·연장/야간근로수당 계산기";
+const pageDesc = "2026년 최저시급(10,320원) 기준 주휴수당 발생 여부, 5인 이상 사업장 연장·야간 가산수당(1.5배), 예상 주급·월급과 3.3%·4대보험 공제 후 실수령액을 계산합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">주휴·야간수당</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 2026 최저시급 10,320원 · 주휴/가산수당 반영</div>
+      <h1 class="calc-title">2026 알바 주휴수당·연장/야간수당 계산기</h1>
+      <p class="calc-subtitle">
+        시급과 근무시간만 넣으면 <strong>주휴수당 발생 여부</strong>, <strong>연장·야간 가산수당</strong>,
+        <strong>예상 주급·월급(4.345주)</strong>과 세금 공제 후 실수령액을 한 번에 계산합니다.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">빠른 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="15h">주 15시간 딱맞춤 (주3일·5h)</button>
+      <button type="button" class="preset-btn" data-preset="weekend">주말 알바 (토·일 8h)</button>
+      <button type="button" class="preset-btn" data-preset="fulltime">풀타임 (주5일·8h)</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">근무 조건 입력</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="hourly-wage">시급</label>
+          <div class="unit-box">
+            <input type="text" id="hourly-wage" class="h-input" value="10,320" inputmode="numeric" />
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">2026년 최저시급: 10,320원</span>
+        </div>
+        <div class="form-item">
+          <label for="work-days">주 근무일수</label>
+          <div class="unit-box">
+            <input type="number" id="work-days" class="h-input" value="3" min="1" max="7" step="1" />
+            <span class="unit">일</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="hours-per-day">1일 소정근로시간</label>
+          <div class="unit-box">
+            <input type="number" id="hours-per-day" class="h-input" value="5" min="1" max="12" step="0.5" />
+            <span class="unit">시간</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="overtime-h">주 연장근로시간</label>
+          <div class="unit-box">
+            <input type="number" id="overtime-h" class="h-input" value="0" min="0" max="20" step="0.5" />
+            <span class="unit">시간</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="night-h">주 야간근로시간 (22~06시)</label>
+          <div class="unit-box">
+            <input type="number" id="night-h" class="h-input" value="0" min="0" max="40" step="0.5" />
+            <span class="unit">시간</span>
+          </div>
+          <span class="hint">이미 기본근무시간에 포함된 야간시간 (5인 이상 시 +0.5배 가산)</span>
+        </div>
+        <div class="form-item">
+          <label for="company-size">사업장 규모</label>
+          <select id="company-size" class="h-select">
+            <option value="5plus" selected>5인 이상 (연장 1.5배 · 야간 +0.5배 가산)</option>
+            <option value="under5">5인 미만 (연장·야간 가산수당 없음, 1.0배)</option>
+          </select>
+        </div>
+        <div class="form-item span-2">
+          <label for="tax-type">세금 공제 선택</label>
+          <select id="tax-type" class="h-select">
+            <option value="none">공제 없음 (세전 금액 그대로)</option>
+            <option value="3.3" selected>프리랜서 / 단기 3.3% 원천징수</option>
+            <option value="4insur">4대보험 가입 (근로자 약 9.5% 추정)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-grid">
+      <div class="result-card primary">
+        <span class="res-eyebrow">예상 월급 (주 × 4.345주 · 세후)</span>
+        <div class="res-main accent" id="out-monthly-net">0원</div>
+        <div class="res-badge" id="out-holiday-badge">주휴수당 대상 여부 확인</div>
+        <ul class="res-rows">
+          <li><span>주 소정근로시간</span><strong id="out-weekly-h">0시간</strong></li>
+          <li><span>예상 월 세전 합계</span><strong id="out-monthly-gross">0원</strong></li>
+          <li><span>예상 공제액</span><strong id="out-monthly-tax">0원</strong></li>
+          <li><span>예상 주급 (세전)</span><strong id="out-weekly-total">0원</strong></li>
+        </ul>
+      </div>
+
+      <div class="result-card">
+        <span class="res-eyebrow">주급 상세 구성 (1주 기준)</span>
+        <div class="res-main" id="out-weekly-net">0원</div>
+        <ul class="res-rows">
+          <li><span>기본 급여</span><strong id="out-base-pay">0원</strong></li>
+          <li><span>주휴수당</span><strong id="out-holiday-pay">0원</strong></li>
+          <li><span>연장근로수당</span><strong id="out-overtime-pay">0원</strong></li>
+          <li><span>야간 가산수당 (+0.5배)</span><strong id="out-night-pay">0원</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>주휴수당 · 가산수당 FAQ</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 주휴수당은 정확히 어떤 조건일 때 받나요?</summary>
+          <p>소정근로시간이 <strong>주 15시간 이상</strong>이고, 그 주에 정해진 근무일을 모두 개근하면 발생합니다. 계산식은 <code>(주 소정근로시간 ÷ 40) × 8 × 시급</code>이며 주 40시간 이상이면 최대 8시간분까지 적용됩니다.</p>
+        </details>
+        <details>
+          <summary>Q. 5인 미만 사업장도 주휴수당을 줘야 하나요?</summary>
+          <p>네. 연장·야간·휴일 가산수당(0.5배 추가)은 5인 이상 사업장 의무지만, <strong>주휴수당과 최저시급은 5인 미만 사업장에도 동일하게 적용</strong>됩니다.</p>
+        </details>
+        <details>
+          <summary>Q. 2026년 최저시급으로 풀타임(주 40시간) 일하면 월급이 얼마인가요?</summary>
+          <p>주휴수당을 포함해 월 환산 209시간 × 10,320원 = 약 <strong>2,156,880원</strong>(세전)입니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="parttime" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="weekly-holiday-pay" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const parseNum = (v: string) => Math.max(0, Number(String(v).replace(/[^0-9.]/g, '')) || 0);
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+
+  function update() {
+    const wage = parseNum(($('hourly-wage') as HTMLInputElement).value);
+    const workDays = Math.max(0, Number(($('work-days') as HTMLInputElement).value) || 0);
+    const hoursPerDay = Math.max(0, Number(($('hours-per-day') as HTMLInputElement).value) || 0);
+    const overtimeH = Math.max(0, Number(($('overtime-h') as HTMLInputElement).value) || 0);
+    const nightH = Math.max(0, Number(($('night-h') as HTMLInputElement).value) || 0);
+    const is5Plus = ($('company-size') as HTMLSelectElement).value === '5plus';
+    const taxType = ($('tax-type') as HTMLSelectElement).value;
+
+    const weeklyH = workDays * hoursPerDay;
+    const basePay = weeklyH * wage;
+    const holidayEligible = weeklyH >= 15;
+    const holidayH = holidayEligible ? (Math.min(weeklyH, 40) / 40) * 8 : 0;
+    const holidayPay = holidayH * wage;
+    const overtimePay = overtimeH * wage * (is5Plus ? 1.5 : 1.0);
+    const nightPay = nightH * wage * (is5Plus ? 0.5 : 0);
+
+    const weeklyGross = basePay + holidayPay + overtimePay + nightPay;
+    const monthlyGross = weeklyGross * 4.345;
+    const taxRate = taxType === '3.3' ? 0.033 : taxType === '4insur' ? 0.095 : 0;
+    const monthlyTax = monthlyGross * taxRate;
+    const monthlyNet = monthlyGross - monthlyTax;
+    const weeklyNet = weeklyGross * (1 - taxRate);
+
+    $('out-weekly-h').textContent = `${weeklyH.toFixed(1)}시간`;
+    $('out-monthly-gross').textContent = fmt(monthlyGross);
+    $('out-monthly-tax').textContent = `-${fmt(monthlyTax)}`;
+    $('out-monthly-net').textContent = fmt(monthlyNet);
+    $('out-weekly-total').textContent = fmt(weeklyGross);
+    $('out-weekly-net').textContent = `${fmt(weeklyNet)} (세후 주급)`;
+
+    $('out-base-pay').textContent = fmt(basePay);
+    $('out-holiday-pay').textContent = holidayEligible ? fmt(holidayPay) : '0원 (15시간 미만)';
+    $('out-overtime-pay').textContent = fmt(overtimePay);
+    $('out-night-pay').textContent = fmt(nightPay);
+
+    const badge = $('out-holiday-badge');
+    if (holidayEligible) {
+      badge.textContent = `주휴수당 발생 (${holidayH.toFixed(1)}시간분)`;
+      badge.className = 'res-badge green';
+    } else {
+      badge.textContent = '주 15시간 미만 (주휴수당 미발생)';
+      badge.className = 'res-badge warn';
+    }
+  }
+
+  const wageEl = $('hourly-wage') as HTMLInputElement;
+  wageEl.addEventListener('input', update);
+  wageEl.addEventListener('blur', () => {
+    const v = parseNum(wageEl.value);
+    wageEl.value = v ? v.toLocaleString('ko-KR') : '0';
+  });
+
+  ['work-days', 'hours-per-day', 'overtime-h', 'night-h', 'company-size', 'tax-type'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (d: number, h: number) => {
+        ($('hourly-wage') as HTMLInputElement).value = '10,320';
+        ($('work-days') as HTMLInputElement).value = String(d);
+        ($('hours-per-day') as HTMLInputElement).value = String(h);
+        ($('overtime-h') as HTMLInputElement).value = '0';
+        ($('night-h') as HTMLInputElement).value = '0';
+        update();
+      };
+      if (p === '15h') setP(3, 5);
+      if (p === 'weekend') setP(2, 8);
+      if (p === 'fulltime') setP(5, 8);
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+
+.calc-header { margin-bottom: 24px; }
+.calc-badge {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft);
+  color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px;
+}
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn {
+  appearance: none; border: 1px solid var(--line); background: var(--bg-elev);
+  color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px;
+  border-radius: 9999px; cursor: pointer; transition: all .15s;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.calc-card {
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
+}
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 18px; }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.form-item.span-2 { grid-column: span 2; }
+@media (max-width: 640px) {
+  .input-grid, .result-grid { grid-template-columns: 1fr; }
+  .form-item.span-2 { grid-column: span 1; }
+}
+
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.hint { font-size: 11.5px; color: var(--muted); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select {
+  width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums;
+}
+.unit-box .h-input { padding-right: 46px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+.result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 24px; }
+.result-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.result-card.primary { border-color: var(--accent); box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.res-main { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+.res-main.accent { color: var(--accent); }
+.res-badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 9999px; margin-bottom: 14px; }
+.res-badge.green { background: #dcfce7; color: #166534; }
+.res-badge.warn { background: #fee2e2; color: #b91c1c; }
+.res-rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.res-rows li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+.res-rows li:last-child { border-bottom: none; }
+.res-rows span { color: var(--ink-2); }
+.res-rows strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.faq-list code { background: var(--bg); padding: 2px 6px; border-radius: 4px; font-family: var(--mono); font-size: 12.5px; }
+</style>

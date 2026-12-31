@@ -1,0 +1,205 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import type { CoupangGroup } from '../data/tools';
+
+interface Props {
+  group: CoupangGroup;
+}
+
+interface ProductItem {
+  productId?: number | string;
+  productName: string;
+  productPrice: number;
+  productImage: string;
+  productUrl: string;
+  categoryName?: string;
+  isRocket?: boolean;
+  isFreeShipping?: boolean;
+}
+
+interface MatchedData {
+  updatedAt?: string;
+  groups?: Record<string, { title?: string; keyword?: string; items?: ProductItem[] }>;
+}
+
+const { group } = Astro.props;
+
+let title = '맞춤 추천 상품';
+let items: ProductItem[] = [];
+let updatedAt = '';
+
+try {
+  const filePath = path.resolve(process.cwd(), 'public/data/matched-products.json');
+  if (fs.existsSync(filePath)) {
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as MatchedData;
+    updatedAt = parsed.updatedAt || '';
+    const g = parsed.groups?.[group];
+    if (g && Array.isArray(g.items) && g.items.length > 0) {
+      title = g.title || title;
+      items = g.items.slice(0, 4);
+    }
+  }
+} catch {
+  items = [];
+}
+
+const formatPrice = (n: number) => `${Number(n || 0).toLocaleString('ko-KR')}원`;
+---
+
+{items.length > 0 && (
+  <section class="cm-wrap" aria-label={title}>
+    <div class="cm-head">
+      <div>
+        <span class="cm-eyebrow">COUPANG PICK</span>
+        <h2 class="cm-title">{title}</h2>
+      </div>
+      {updatedAt && <span class="cm-updated">{updatedAt} 기준</span>}
+    </div>
+    <div class="cm-grid">
+      {items.map((item) => (
+        <a
+          href={item.productUrl}
+          class="cm-card"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+        >
+          <div class="cm-thumb-wrap">
+            {item.productImage && (
+              <img src={item.productImage} alt={item.productName} loading="lazy" decoding="async" />
+            )}
+            {item.isRocket && <span class="cm-rocket">로켓배송</span>}
+          </div>
+          <div class="cm-body">
+            <p class="cm-name">{item.productName}</p>
+            <p class="cm-price">{formatPrice(item.productPrice)}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="cm-disclosure">
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </p>
+  </section>
+)}
+
+<style>
+.cm-wrap {
+  max-width: 940px;
+  margin: 36px auto 24px;
+  padding: 22px 20px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
+}
+.cm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.cm-eyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.cm-title {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.015em;
+}
+.cm-updated {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.cm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .cm-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+.cm-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.cm-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, .08);
+}
+.cm-thumb-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  overflow: hidden;
+}
+.cm-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cm-rocket {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+.cm-body {
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cm-name {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cm-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.cm-disclosure {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+</style>

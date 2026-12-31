@@ -1,0 +1,352 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "인기템 쿠팡 가격 변동기 (큐레이션)";
+const pageDesc = "기저귀·물티슈·삼다수·신라면·에어팟 등 인기 생필품·디지털 10종의 쿠팡 가격을 매일 기록해 최저가·평균가 대비 변동 추이를 보여줍니다.";
+
+interface HistoryPoint {
+  date: string;
+  price: number;
+}
+
+interface TrackedItem {
+  key: string;
+  category: string;
+  label: string;
+  productName: string;
+  productImage: string;
+  productUrl: string;
+  isRocket?: boolean;
+  currentPrice: number;
+  minPrice: number;
+  maxPrice: number;
+  avgPrice: number;
+  diffPct: number;
+  history: HistoryPoint[];
+}
+
+let updatedAt = '';
+let items: TrackedItem[] = [];
+
+try {
+  const filePath = path.resolve(process.cwd(), 'public/data/price-history.json');
+  if (fs.existsSync(filePath)) {
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    updatedAt = parsed.updatedAt || '';
+    items = Array.isArray(parsed.items) ? parsed.items : [];
+  }
+} catch {}
+
+const categories = ['전체', '육아', '생필품', '식품', '디지털', '가전', '생활'];
+const formatPrice = (n: number) => `${Number(n || 0).toLocaleString('ko-KR')}원`;
+
+function buildSparkline(history: HistoryPoint[]): { polyline: string; dots: { x: number; y: number; date: string; price: number }[] } {
+  const w = 220;
+  const h = 48;
+  const pad = 6;
+  if (!history || history.length === 0) return { polyline: '', dots: [] };
+  const prices = history.map((p) => p.price);
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  const range = max - min;
+  const dots = history.map((p, i) => {
+    const x = history.length === 1 ? w / 2 : pad + (i / (history.length - 1)) * (w - pad * 2);
+    const y = range === 0 ? h / 2 : pad + ((max - p.price) / range) * (h - pad * 2);
+    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), date: p.date, price: p.price };
+  });
+  return {
+    polyline: dots.map((d) => `${d.x},${d.y}`).join(' '),
+    dots,
+  };
+}
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="tracker-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a>
+      <span class="sep">/</span>
+      <span class="curr">인기템 가격 변동기</span>
+    </nav>
+
+    <header class="tracker-header">
+      <div class="eyebrow-row">
+        <span class="badge-pill">PRICE TRACKER</span>
+        {updatedAt && <span class="updated-txt">{updatedAt} 갱신</span>}
+      </div>
+      <h1>인기템 쿠팡 가격 변동기</h1>
+      <p class="tracker-subtitle">
+        기저귀·물티슈·삼다수·에어팟 등 자주 사는 인기템 {items.length}종의 쿠팡 가격을
+        <strong>매일 오전 8시 공식 API로 자동 기록</strong>합니다.
+        평균가 대비 저렴한 시점을 한눈에 확인하세요. (최대 60일 누적)
+      </p>
+    </header>
+
+    <div class="cat-tabs" id="tracker-tabs" role="tablist" aria-label="추적 카테고리">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          class={`cat-tab ${idx === 0 ? 'active' : ''}`}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-cat={cat}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    {items.length > 0 ? (
+      <div class="tracker-grid" id="tracker-grid">
+        {items.map((item) => {
+          const spark = buildSparkline(item.history);
+          const days = item.history?.length || 1;
+          const isCheap = item.diffPct < 0;
+          const isExpensive = item.diffPct > 0;
+          return (
+            <article class="tracker-card" data-cat={item.category}>
+              <div class="tc-top">
+                <a
+                  href={item.productUrl}
+                  class="tc-thumb"
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                >
+                  {item.productImage && (
+                    <img src={item.productImage} alt={item.label} loading="lazy" decoding="async" />
+                  )}
+                </a>
+                <div class="tc-info">
+                  <div class="tc-badges">
+                    <span class="tc-cat">{item.category}</span>
+                    {item.isRocket && <span class="tc-rocket">로켓배송</span>}
+                  </div>
+                  <h2 class="tc-label">{item.label}</h2>
+                  <p class="tc-pname">{item.productName}</p>
+                </div>
+              </div>
+
+              <div class="tc-price-box">
+                <div>
+                  <span class="tc-price-label">현재가</span>
+                  <strong class="tc-price">{formatPrice(item.currentPrice)}</strong>
+                </div>
+                <span class={`tc-diff ${isCheap ? 'down' : isExpensive ? 'up' : 'flat'}`}>
+                  {item.diffPct < 0
+                    ? `평균가 대비 ${item.diffPct}%`
+                    : item.diffPct > 0
+                    ? `평균가 대비 +${item.diffPct}%`
+                    : '평균가 수준'}
+                </span>
+              </div>
+
+              <div class="tc-stats">
+                <span>최저 <strong>{formatPrice(item.minPrice)}</strong></span>
+                <span>평균 <strong>{formatPrice(item.avgPrice)}</strong></span>
+                <span>최고 <strong>{formatPrice(item.maxPrice)}</strong></span>
+              </div>
+
+              <div class="tc-chart-box">
+                {days >= 2 ? (
+                  <>
+                    <svg viewBox="0 0 220 48" class="sparkline" aria-label={`${item.label} 가격 추이`}>
+                      <polyline
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        points={spark.polyline}
+                      />
+                      {spark.dots.map((d, idx) => (
+                        <circle
+                          cx={d.x}
+                          cy={d.y}
+                          r={idx === spark.dots.length - 1 ? 3.5 : 2}
+                          fill="currentColor"
+                        >
+                          <title>{`${d.date}: ${formatPrice(d.price)}`}</title>
+                        </circle>
+                      ))}
+                    </svg>
+                    <div class="tc-chart-meta">
+                      <span>{item.history[0]?.date}</span>
+                      <span>최근 {days}일 누적</span>
+                      <span>{item.history[item.history.length - 1]?.date}</span>
+                    </div>
+                  </>
+                ) : (
+                  <div class="tc-day1">
+                    수집 {days}일차 · 매일 오전 8시 자동 누적
+                  </div>
+                )}
+              </div>
+
+              <a
+                href={item.productUrl}
+                class="tc-cta"
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+              >
+                쿠팡에서 실시간 가격 확인 →
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    ) : (
+      <div class="empty-box">
+        <p>현재 수집된 가격 추이 데이터가 없습니다. 매일 오전 8시 자동 갱신 후 표시됩니다.</p>
+      </div>
+    )}
+
+    <p class="deals-disclosure">
+      ※ 동일 검색어 대표 상품 기준으로 매일 1회 공식 API에서 수집하므로 옵션·구성 변경에 따라 가격이 달라질 수 있습니다.<br />
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </p>
+
+    <CoupangBanner />
+    <RelatedTools title="함께 쓰기 좋은 실용 계산기" />
+  </div>
+</Layout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('#tracker-tabs .cat-tab');
+  const cards = document.querySelectorAll<HTMLElement>('#tracker-grid .tracker-card');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.cat || '전체';
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      cards.forEach((card) => {
+        card.style.display = target === '전체' || card.dataset.cat === target ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+.tracker-wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 96px; }
+.calc-breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  color: var(--muted); margin-bottom: 22px;
+}
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+
+.tracker-header { margin-bottom: 24px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.eyebrow-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.badge-pill {
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  padding: 4px 10px; border-radius: 9999px; letter-spacing: .08em;
+}
+.updated-txt { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.tracker-header h1 {
+  font-size: clamp(26px, 3.8vw, 36px); font-weight: 700;
+  letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px;
+}
+.tracker-subtitle { font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+
+.cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.cat-tab {
+  appearance: none; border: 1px solid var(--line); background: var(--bg-elev);
+  color: var(--ink-2); font-family: var(--sans); font-size: 13px; font-weight: 600;
+  padding: 7px 14px; border-radius: 9999px; cursor: pointer; transition: all .15s;
+}
+.cat-tab:hover { border-color: var(--accent); color: var(--accent); }
+.cat-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+@media (max-width: 720px) { .tracker-grid { grid-template-columns: 1fr; } }
+
+.tracker-card {
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
+}
+.tc-top { display: flex; gap: 14px; align-items: flex-start; }
+.tc-thumb {
+  width: 76px; height: 76px; flex-shrink: 0; border-radius: 12px;
+  overflow: hidden; background: #fff; border: 1px solid var(--line); display: block;
+}
+.tc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tc-info { min-width: 0; flex: 1; }
+.tc-badges { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.tc-cat {
+  font-size: 11px; font-weight: 700; color: var(--accent);
+  background: var(--accent-soft); padding: 2px 8px; border-radius: 9999px;
+}
+.tc-rocket {
+  font-size: 10px; font-weight: 700; color: #fff;
+  background: #2563eb; padding: 2px 7px; border-radius: 9999px;
+}
+.tc-label { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.tc-pname {
+  font-size: 12px; line-height: 1.4; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.tc-price-box {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 14px; background: var(--bg); border-radius: 12px;
+}
+.tc-price-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.tc-price { font-size: 20px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tc-diff {
+  font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 9999px;
+  white-space: nowrap;
+}
+.tc-diff.down { background: #dcfce7; color: #166534; }
+.tc-diff.up { background: #fee2e2; color: #b91c1c; }
+.tc-diff.flat { background: var(--bg-elev); border: 1px solid var(--line); color: var(--ink-2); }
+
+.tc-stats {
+  display: flex; justify-content: space-between; gap: 8px;
+  font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.tc-stats strong { color: var(--ink-2); font-weight: 600; }
+
+.tc-chart-box {
+  padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px;
+  background: var(--bg);
+}
+.sparkline { width: 100%; height: 48px; color: var(--accent); display: block; }
+.tc-chart-meta {
+  display: flex; justify-content: space-between; margin-top: 4px;
+  font-family: var(--mono); font-size: 10px; color: var(--muted);
+}
+.tc-day1 {
+  text-align: center; font-size: 12px; font-weight: 600; color: var(--accent);
+  padding: 10px 4px;
+}
+
+.tc-cta {
+  display: block; text-align: center; padding: 11px 14px;
+  background: var(--accent); color: #fff; border-radius: 10px;
+  font-size: 13.5px; font-weight: 700; text-decoration: none;
+  transition: opacity .15s;
+}
+.tc-cta:hover { opacity: .9; }
+
+.empty-box {
+  padding: 48px 24px; text-align: center; background: var(--bg-elev);
+  border: 1px solid var(--line); border-radius: 14px; color: var(--ink-2);
+}
+.deals-disclosure {
+  margin-top: 22px; text-align: center; font-size: 12px; line-height: 1.7; color: var(--muted);
+}
+</style>

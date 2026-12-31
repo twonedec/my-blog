@@ -1,36 +1,35 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import CoupangBanner from '../components/CoupangBanner.astro';
+import { CATEGORIES, TOOLS } from '../data/tools';
 
-const pageTitle = "2026 실용 계산기 모음";
-const pageDesc = "2026년 최신 기준을 반영한 실용 계산기 모음. 육아휴직 급여, 연차수당, 4대보험 실수령액, 아이 키·몸무게 성장 백분위 계산기.";
+const pageTitle = "2026 실용 계산기 모음 · 쿠팡 특가 & 가격 변동기";
+const pageDesc = "2026년 최신 기준 실용 계산기 8종(육아휴직·연차수당·4대보험·성장 백분위·퇴직금/실업급여·전기요금 누진세·대출/DSR·주휴수당)과 매일 갱신되는 쿠팡 골드박스·인기템 가격 변동기.";
 
-const tools = [
-  {
-    href: "/tools/parental-leave/",
-    title: "2026 육아휴직 & 단축근무 급여 계산기",
-    desc: "2026년 개정 상한액(최대 250만·사후지급금 폐지), 6+6 부모휴직(최대 450만), 육아기 단축근무 실수령액을 자동 계산합니다.",
-    badge: "육아·직장",
-  },
-  {
-    href: "/tools/annual-leave/",
-    title: "2026 연차수당 & 미사용 연차 계산기",
-    desc: "통상임금 기준 1일 통상임금, 시간급, 미사용 연차수당(세전·세후) 및 입사일 기준 발생일수를 자동 계산합니다.",
-    badge: "직장인",
-  },
-  {
-    href: "/tools/4insur/",
-    title: "4대보험 & 월급 실수령액 계산기",
-    desc: "2026년 최신 요율(국민연금 9.5%, 건강보험 7.19%)로 4대보험 공제액과 실수령액을 1초 만에 계산합니다.",
-    badge: "직장인",
-  },
-  {
-    href: "/tools/growth/",
-    title: "아이 키·몸무게 성장 백분위 계산기",
-    desc: "질병관리청·대한소아청소년과학회 2017 공식 성장도표 기준으로 또래 대비 백분위를 계산합니다.",
-    badge: "육아",
-  },
-];
+let goldboxCount = 0;
+let goldboxUpdated = '';
+let trackedCount = 0;
+let trackedUpdated = '';
+
+try {
+  const gbPath = path.resolve(process.cwd(), 'public/data/goldbox.json');
+  if (fs.existsSync(gbPath)) {
+    const gb = JSON.parse(fs.readFileSync(gbPath, 'utf-8'));
+    goldboxCount = Array.isArray(gb.items) ? gb.items.length : 0;
+    goldboxUpdated = gb.updatedAt || '';
+  }
+} catch {}
+
+try {
+  const ptPath = path.resolve(process.cwd(), 'public/data/price-history.json');
+  if (fs.existsSync(ptPath)) {
+    const pt = JSON.parse(fs.readFileSync(ptPath, 'utf-8'));
+    trackedCount = Array.isArray(pt.items) ? pt.items.length : 0;
+    trackedUpdated = pt.updatedAt || '';
+  }
+} catch {}
 ---
 
 <Layout title={pageTitle} description={pageDesc}>
@@ -39,14 +38,31 @@ const tools = [
       <p class="tools-meta">2026 UTILITY TOOLS</p>
       <h1>필요한 계산기를 골라<br />바로 써보세요.</h1>
       <p class="tools-subtitle">
-        2026년 최신 기준을 반영한 실용 계산기 4종을 한곳에 모았습니다.
+        2026년 최신 기준을 반영한 실용 계산기 {TOOLS.length}종과 매일 자동 갱신되는 쿠팡 특가·가격 변동기를 한곳에 모았습니다.
       </p>
     </header>
 
-    <section class="tools-grid reveal" aria-label="계산기 목록">
-      {tools.map((t) => (
-        <a href={t.href} class="tool-card">
-          <span class="tool-badge">{t.badge}</span>
+    <div class="cat-tabs reveal" role="tablist" aria-label="계산기 카테고리">
+      {CATEGORIES.map((c, idx) => (
+        <button
+          type="button"
+          class={`cat-tab ${idx === 0 ? 'active' : ''}`}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-category={c.key}
+        >
+          {c.label}
+        </button>
+      ))}
+    </div>
+
+    <section class="tools-grid reveal" id="home-tools-grid" aria-label="계산기 목록">
+      {TOOLS.map((t) => (
+        <a href={t.href} class="tool-card" data-cat={t.category}>
+          <div class="tool-card-top">
+            <span class="tool-badge">{t.badge}</span>
+            {t.isNew && <span class="tool-new">NEW</span>}
+          </div>
           <h2 class="tool-card-title">{t.title}</h2>
           <p class="tool-card-desc">{t.desc}</p>
           <span class="tool-card-link">바로 계산하기 →</span>
@@ -54,9 +70,57 @@ const tools = [
       ))}
     </section>
 
+    <section class="deals-promo reveal" aria-label="쿠팡 특가 및 가격 변동기">
+      <div class="deals-promo-head">
+        <span class="tools-meta">DAILY COUPANG API</span>
+        <h2>오늘의 쿠팡 특가 &amp; 가격 변동기</h2>
+      </div>
+      <div class="deals-promo-grid">
+        <a href="/deals/goldbox/" class="deals-promo-card">
+          <div class="deals-card-top">
+            <span class="deals-badge hot">매일 오전 8시 갱신</span>
+            {goldboxCount > 0 && <span class="deals-count">{goldboxCount}개 상품</span>}
+          </div>
+          <h3>오늘의 골드박스 특가</h3>
+          <p>쿠팡 파트너스 공식 API로 매일 아침 수집한 골드박스 특가 상품을 카테고리별로 모아봅니다.</p>
+          <span class="tool-card-link">특가 보러 가기 →</span>
+          {goldboxUpdated && <span class="deals-updated">{goldboxUpdated}</span>}
+        </a>
+        <a href="/deals/price-tracker/" class="deals-promo-card">
+          <div class="deals-card-top">
+            <span class="deals-badge">가격 추이 누적</span>
+            {trackedCount > 0 && <span class="deals-count">{trackedCount}개 인기템</span>}
+          </div>
+          <h3>인기템 쿠팡 가격 변동기</h3>
+          <p>기저귀·물티슈·삼다수·에어팟 등 생필품·디지털 인기템 가격을 매일 기록해 평균가 대비 저렴한 시점을 확인합니다.</p>
+          <span class="tool-card-link">가격 추이 보기 →</span>
+          {trackedUpdated && <span class="deals-updated">{trackedUpdated}</span>}
+        </a>
+      </div>
+    </section>
+
     <CoupangBanner />
   </div>
 </Layout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.cat-tab');
+  const cards = document.querySelectorAll<HTMLElement>('#home-tools-grid .tool-card');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.category || 'all';
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      cards.forEach((card) => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
 
 <style>
 .tools-home-wrap {
@@ -66,9 +130,9 @@ const tools = [
 }
 
 .tools-home-header {
-  padding-bottom: 32px;
+  padding-bottom: 28px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 .tools-meta {
   font-family: var(--mono);
@@ -77,7 +141,8 @@ const tools = [
   letter-spacing: .16em;
   color: var(--accent);
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  display: inline-block;
 }
 .tools-home-header h1 {
   font-family: var(--sans);
@@ -94,6 +159,35 @@ const tools = [
   color: var(--ink-2);
 }
 
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.cat-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.cat-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.cat-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -101,7 +195,8 @@ const tools = [
 }
 @media (max-width: 640px) {
   .tools-home-wrap { padding: 36px 18px 64px; }
-  .tools-grid { grid-template-columns: 1fr; }
+  .tools-grid,
+  .deals-promo-grid { grid-template-columns: 1fr; }
 }
 
 .tool-card {
@@ -110,7 +205,7 @@ const tools = [
   background: var(--bg-elev);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 26px 24px;
+  padding: 24px 22px;
   text-decoration: none;
   box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
   transition: border-color .15s, transform .15s, box-shadow .15s;
@@ -120,19 +215,32 @@ const tools = [
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(37, 99, 235, .08);
 }
-
+.tool-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
 .tool-badge {
-  align-self: flex-start;
   background: var(--accent-soft);
   border-radius: 9999px;
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 700;
   color: var(--accent);
-  margin-bottom: 12px;
+}
+.tool-new {
+  background: #fef3c7;
+  color: #b45309;
+  border-radius: 9999px;
+  padding: 3px 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
 }
 .tool-card-title {
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 8px;
@@ -142,12 +250,91 @@ const tools = [
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--ink-2);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   flex: 1;
 }
 .tool-card-link {
   font-size: 13px;
   font-weight: 700;
   color: var(--accent);
+}
+
+.deals-promo {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.deals-promo-head {
+  margin-bottom: 18px;
+}
+.deals-promo-head h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.deals-promo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.deals-promo-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px 22px;
+  text-decoration: none;
+  box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.deals-promo-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, .08);
+}
+.deals-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.deals-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+.deals-badge.hot {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.deals-count {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.deals-promo-card h3 {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.deals-promo-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+  flex: 1;
+}
+.deals-updated {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
 }
 </style>

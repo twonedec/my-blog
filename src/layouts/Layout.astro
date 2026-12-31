@@ -22,10 +22,22 @@ const ogImageURL = ogImage
   : new URL('/thumbnail.png', Astro.site).href;
 
 const navTools = [
+  { href: '/tools/', label: '계산기' },
+  { href: '/deals/goldbox/', label: '골드박스 특가' },
+  { href: '/deals/price-tracker/', label: '가격 변동기' },
+];
+
+const footerTools = [
   { href: '/tools/parental-leave/', label: '육아휴직' },
   { href: '/tools/annual-leave/', label: '연차수당' },
   { href: '/tools/4insur/', label: '4대보험' },
   { href: '/tools/growth/', label: '성장 백분위' },
+  { href: '/tools/severance-unemployment/', label: '퇴직금·실업급여' },
+  { href: '/tools/electricity-bill/', label: '전기요금 누진세' },
+  { href: '/tools/loan-dsr/', label: '대출·DSR' },
+  { href: '/tools/weekly-holiday-pay/', label: '주휴·야간수당' },
+  { href: '/deals/goldbox/', label: '골드박스 특가' },
+  { href: '/deals/price-tracker/', label: '가격 변동기' },
 ];
 
 const pathname = Astro.url.pathname;
@@ -112,7 +124,7 @@ const isHome = pathname === '/';
   <!-- Footer -->
   <footer class="site-footer">
     <ul class="footer-links">
-      {navTools.map(t => (
+      {footerTools.map(t => (
         <li><a href={t.href}>{t.label}</a></li>
       ))}
     </ul>

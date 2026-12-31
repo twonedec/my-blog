@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
 
 const pageTitle = "2026 육아휴직 & 단축근무 급여 통합 계산기";
@@ -413,6 +414,7 @@ const pageDesc = "2026년 최신 개정 고용보험 기준 일반 육아휴직(
          ═════════════════════════════════════════════════════════════ -->
     <RelatedTools currentSlug="parental-leave" />
 
+    <CoupangMatched group="parental" />
     <CoupangBanner />
   </div>
 </Layout>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
 
 const pageTitle = "2026 연차수당 & 미사용 연차 계산기";
@@ -369,6 +370,7 @@ const pageDesc = "2026년 최신 근로기준법 기준 통상임금 기반 1일
 
     <RelatedTools currentSlug="annual-leave" />
 
+    <CoupangMatched group="work" />
     <CoupangBanner />
 
     <!-- ═════════════════════════════════════════════════════════════

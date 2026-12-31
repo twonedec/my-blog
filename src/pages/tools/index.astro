@@ -1,36 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
+import { CATEGORIES, TOOLS } from '../../data/tools';
 
 const pageTitle = "계산기 모음";
-const pageDesc = "2026년 최신 기준 실용 계산기 모음. 육아휴직, 연차수당, 4대보험 실수령액, 아이 키·몸무게 성장 백분위 계산기.";
-
-const tools = [
-  {
-    href: "/tools/parental-leave/",
-    title: "2026 육아휴직 & 단축근무 급여 계산기",
-    desc: "2026년 개정 상한액(최대 250만·사후지급금 폐지), 6+6 부모휴직(최대 450만), 육아기 단축근무 실수령액을 자동 계산합니다.",
-    badge: "육아·직장",
-  },
-  {
-    href: "/tools/annual-leave/",
-    title: "2026 연차수당 & 미사용 연차 계산기",
-    desc: "통상임금 기준 1일 통상임금, 시간급, 미사용 연차수당(세전·세후) 및 입사일 기준 발생일수를 자동 계산합니다.",
-    badge: "직장인",
-  },
-  {
-    href: "/tools/4insur/",
-    title: "4대보험 & 월급 실수령액 계산기",
-    desc: "2026년 최신 요율로 4대보험 공제액과 실수령액을 1초 만에 계산합니다.",
-    badge: "직장인",
-  },
-  {
-    href: "/tools/growth/",
-    title: "아이 키·몸무게 성장 백분위 계산기",
-    desc: "질병관리청·대한소아청소년과학회 2017 공식 성장도표 기준으로 또래 대비 백분위를 계산합니다.",
-    badge: "육아",
-  },
-];
+const pageDesc = "2026년 최신 기준 실용 계산기 8종 모음. 육아휴직, 연차수당, 4대보험, 성장 백분위, 퇴직금·실업급여, 전기요금 누진세, 대출·DSR, 주휴·야간수당 계산기.";
 ---
 
 <Layout title={pageTitle} description={pageDesc}>
@@ -42,14 +16,31 @@ const tools = [
     </nav>
 
     <header class="tools-header">
-      <h1 class="tools-title">계산기 모음</h1>
-      <p class="tools-subtitle">필요한 계산기를 골라 바로 써보세요.</p>
+      <h1 class="tools-title">2026 실용 계산기 모음</h1>
+      <p class="tools-subtitle">카테고리를 골라 필요한 계산기를 바로 사용해 보세요. (총 {TOOLS.length}종)</p>
     </header>
 
-    <div class="tools-grid">
-      {tools.map((t) => (
-        <a href={t.href} class="tool-card">
-          <span class="tool-badge">{t.badge}</span>
+    <div class="cat-tabs" role="tablist" aria-label="계산기 카테고리">
+      {CATEGORIES.map((c, idx) => (
+        <button
+          type="button"
+          class={`cat-tab ${idx === 0 ? 'active' : ''}`}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-category={c.key}
+        >
+          {c.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="tools-grid" id="tools-list-grid">
+      {TOOLS.map((t) => (
+        <a href={t.href} class="tool-card" data-cat={t.category}>
+          <div class="tool-card-top">
+            <span class="tool-badge">{t.badge}</span>
+            {t.isNew && <span class="tool-new">NEW</span>}
+          </div>
           <h2 class="tool-card-title">{t.title}</h2>
           <p class="tool-card-desc">{t.desc}</p>
           <span class="tool-card-link">바로 계산하기 →</span>
@@ -61,8 +52,27 @@ const tools = [
   </div>
 </Layout>
 
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.cat-tab');
+  const cards = document.querySelectorAll<HTMLElement>('#tools-list-grid .tool-card');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.category || 'all';
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      cards.forEach((card) => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+
 <style>
-.tools-page-wrap { max-width: 900px; margin: 0 auto; padding: 40px 24px 100px; }
+.tools-page-wrap { max-width: 940px; margin: 0 auto; padding: 40px 24px 100px; }
 
 .calc-breadcrumb {
   display: flex; align-items: center; gap: 8px;
@@ -73,28 +83,42 @@ const tools = [
 .calc-breadcrumb .sep { opacity: .4; }
 .calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
 
-.tools-header { margin-bottom: 36px; }
+.tools-header { margin-bottom: 24px; }
 .tools-title {
-  font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); font-weight: 400;
-  line-height: 1.25; letter-spacing: -.02em; color: var(--ink); margin-bottom: 12px;
+  font-family: var(--sans); font-size: clamp(28px, 3.6vw, 38px); font-weight: 700;
+  line-height: 1.25; letter-spacing: -.02em; color: var(--ink); margin-bottom: 10px;
 }
 .tools-subtitle { font-size: 15px; line-height: 1.7; color: var(--ink-2); }
 
-.tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.cat-tab {
+  appearance: none; border: 1px solid var(--line); background: var(--bg-elev);
+  color: var(--ink-2); font-family: var(--sans); font-size: 13.5px; font-weight: 600;
+  padding: 8px 16px; border-radius: 9999px; cursor: pointer; transition: all .15s;
+}
+.cat-tab:hover { border-color: var(--accent); color: var(--accent); }
+.cat-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 @media (max-width: 640px) { .tools-grid { grid-template-columns: 1fr; } }
 
 .tool-card {
-  display: block; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px;
-  padding: 24px; text-decoration: none; box-shadow: 0 4px 20px oklch(0.15 0.01 85 / .03);
-  transition: border-color .15s, transform .15s;
+  display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--line);
+  border-radius: 16px; padding: 24px 22px; text-decoration: none;
+  box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
+  transition: border-color .15s, transform .15s, box-shadow .15s;
 }
 .tool-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
-
+.tool-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .tool-badge {
-  display: inline-block; background: var(--accent-soft); border-radius: 9999px;
-  padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 12px;
+  background: var(--accent-soft); border-radius: 9999px;
+  padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--accent);
+}
+.tool-new {
+  background: #fef3c7; color: #b45309; border-radius: 9999px;
+  padding: 3px 8px; font-family: var(--mono); font-size: 10px; font-weight: 700;
 }
 .tool-card-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.4; }
-.tool-card-desc { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); margin-bottom: 16px; }
+.tool-card-desc { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); margin-bottom: 16px; flex: 1; }
 .tool-card-link { font-size: 13px; font-weight: 700; color: var(--accent); }
 </style>

@@ -1,0 +1,344 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "에어컨·히터 전기요금 누진세 폭탄 계산기";
+const pageDesc = "평소 월 전력 사용량과 에어컨·전기히터·건조기의 소비전력 및 하루 가동시간을 입력하면 누진 단계 변화와 월 추가 전기요금을 즉시 계산합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">전기요금 누진세</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 주택용 누진제 3단계 · 하계/기타계절 반영</div>
+      <h1 class="calc-title">에어컨·히터 전기요금 누진세 폭탄 계산기</h1>
+      <p class="calc-subtitle">
+        단순 요금표가 아니라 <strong>"하루 N시간 더 틀면 내 집이 몇 단계 누진 구간에 걸리고 얼마 더 나오는지"</strong>를
+        바로 시뮬레이션합니다.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">인기 가전 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="wall-ac">벽걸이 에어컨 (800W·8h)</button>
+      <button type="button" class="preset-btn" data-preset="stand-ac">스탠드 에어컨 (1800W·6h)</button>
+      <button type="button" class="preset-btn" data-preset="heater">전기히터 (2000W·5h)</button>
+      <button type="button" class="preset-btn" data-preset="dryer">건조기 (1500W·16일·2h)</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">가정 전력 &amp; 추가 가전 조건</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="base-kwh">평소 월 전기 사용량</label>
+          <div class="unit-box">
+            <input type="number" id="base-kwh" class="h-input" value="280" min="0" max="2000" step="10" />
+            <span class="unit">kWh</span>
+          </div>
+          <span class="hint">1~2인 가구 200~280 / 3~4인 가구 300~420 kWh 평균</span>
+        </div>
+        <div class="form-item">
+          <label for="watts">추가 가전 소비전력</label>
+          <div class="unit-box">
+            <input type="number" id="watts" class="h-input" value="1800" min="10" max="10000" step="50" />
+            <span class="unit">W</span>
+          </div>
+          <span class="hint">인버터 에어컨은 평균 소비전력(정격의 50~70%) 입력 권장</span>
+        </div>
+        <div class="form-item">
+          <label for="hours">하루 가동시간</label>
+          <div class="unit-box">
+            <input type="number" id="hours" class="h-input" value="6" min="0.5" max="24" step="0.5" />
+            <span class="unit">시간</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="days">월 가동일수</label>
+          <div class="unit-box">
+            <input type="number" id="days" class="h-input" value="30" min="1" max="31" step="1" />
+            <span class="unit">일</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="season">계절 구분</label>
+          <select id="season" class="h-select">
+            <option value="summer" selected>하계 (7~8월: 300 / 450 kWh 기준)</option>
+            <option value="other">기타계절 (9~6월: 200 / 400 kWh 기준)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="voltage">주거 계약 유형</label>
+          <select id="voltage" class="h-select">
+            <option value="low" selected>주택용 저압 (일반 주택·빌라·일부 아파트)</option>
+            <option value="high">주택용 고압 (대단지 아파트 대부분)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-highlight">
+      <div class="rh-top">
+        <div>
+          <span class="res-eyebrow">월 추가 전기요금 (누진세 포함)</span>
+          <div class="rh-diff" id="out-diff">+0원</div>
+        </div>
+        <span class="tier-badge" id="out-tier-badge">1단계 → 1단계</span>
+      </div>
+      <div class="rh-sub">
+        <span>추가 사용량 <strong id="out-add-kwh">0 kWh</strong></span>
+        <span>1일 가동 비용 약 <strong id="out-per-day">0원</strong></span>
+      </div>
+    </section>
+
+    <section class="result-grid">
+      <div class="result-card">
+        <span class="res-eyebrow">평소 월 요금 (<span id="out-base-kwh">0 kWh</span>)</span>
+        <div class="res-main" id="out-base-total">0원</div>
+        <ul class="res-rows">
+          <li><span>기본요금</span><strong id="out-base-basic">0원</strong></li>
+          <li><span>전력량요금</span><strong id="out-base-energy">0원</strong></li>
+          <li><span>기후환경·연료비조정</span><strong id="out-base-etc">0원</strong></li>
+          <li><span>부가세(10%)+전력기금(3.7%)</span><strong id="out-base-tax">0원</strong></li>
+        </ul>
+      </div>
+      <div class="result-card primary">
+        <span class="res-eyebrow">추가 가동 후 예상 (<span id="out-new-kwh">0 kWh</span>)</span>
+        <div class="res-main accent" id="out-new-total">0원</div>
+        <ul class="res-rows">
+          <li><span>기본요금</span><strong id="out-new-basic">0원</strong></li>
+          <li><span>전력량요금</span><strong id="out-new-energy">0원</strong></li>
+          <li><span>기후환경·연료비조정</span><strong id="out-new-etc">0원</strong></li>
+          <li><span>부가세(10%)+전력기금(3.7%)</span><strong id="out-new-tax">0원</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>전기요금 누진세 기준표 &amp; 절약 FAQ</h2>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <thead>
+            <tr><th>단계</th><th>하계 (7~8월)</th><th>기타계절</th><th>저압 단가</th><th>고압 단가</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1단계</td><td>300kWh 이하</td><td>200kWh 이하</td><td>120.0원 (기본 910원)</td><td>105.0원 (기본 730원)</td></tr>
+            <tr><td>2단계</td><td>301~450kWh</td><td>201~400kWh</td><td>214.6원 (기본 1,600원)</td><td>174.0원 (기본 1,260원)</td></tr>
+            <tr><td>3단계</td><td>450kWh 초과</td><td>400kWh 초과</td><td>307.3원 (기본 7,300원)</td><td>242.3원 (기본 6,060원)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 에어컨 정격 소비전력과 실제 요금이 왜 다른가요?</summary>
+          <p>인버터형 에어컨은 희망 온도에 도달하면 출력이 20~50% 수준으로 떨어집니다. 스탠드형 1,800W라도 장시간 연속 가동 시 평균 900~1,200W 정도로 입력하면 실제 고지서에 가깝습니다.</p>
+        </details>
+        <details>
+          <summary>Q. 왜 겨울 전기히터가 여름 에어컨보다 누진세 폭탄이 크나요?</summary>
+          <p>하계(7~8월)에는 누진 구간이 300/450kWh로 완화되지만, 겨울(기타계절)은 200/400kWh 기준이 적용되고 전열기구(히터)는 출력이 일정하게 유지되기 때문입니다.</p>
+        </details>
+        <details>
+          <summary>Q. 서큘레이터를 같이 틀면 얼마나 아낄 수 있나요?</summary>
+          <p>에어컨 설정 온도를 1~2℃ 높이고 저전력 서큘레이터(20~40W)를 병행하면 공기 순환 효율이 높아져 냉방 전력 소비를 체감상 10~20%가량 낮출 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="electricity" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="electricity-bill" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+
+  function calcBill(kwh: number, season: string, voltage: string) {
+    const t1 = season === 'summer' ? 300 : 200;
+    const t2 = season === 'summer' ? 450 : 400;
+
+    const rates = voltage === 'high'
+      ? { basic: [730, 1260, 6060], unit: [105.0, 174.0, 242.3] }
+      : { basic: [910, 1600, 7300], unit: [120.0, 214.6, 307.3] };
+
+    const tier = kwh <= t1 ? 1 : kwh <= t2 ? 2 : 3;
+    const basic = rates.basic[tier - 1];
+
+    const u1 = Math.min(kwh, t1);
+    const u2 = Math.max(0, Math.min(kwh, t2) - t1);
+    const u3 = Math.max(0, kwh - t2);
+    const energy = u1 * rates.unit[0] + u2 * rates.unit[1] + u3 * rates.unit[2];
+
+    const climate = kwh * 9.0;
+    const fuel = kwh * 5.0;
+    const subtotal = basic + energy + climate + fuel;
+    const vat = Math.round(subtotal * 0.1);
+    const fund = Math.floor((subtotal * 0.037) / 10) * 10;
+    const total = Math.floor((subtotal + vat + fund) / 10) * 10;
+
+    return { tier, basic, energy, etc: climate + fuel, tax: vat + fund, total };
+  }
+
+  function update() {
+    const baseKwh = Math.max(0, Number(($('base-kwh') as HTMLInputElement).value) || 0);
+    const watts = Math.max(0, Number(($('watts') as HTMLInputElement).value) || 0);
+    const hours = Math.max(0, Number(($('hours') as HTMLInputElement).value) || 0);
+    const days = Math.max(0, Number(($('days') as HTMLInputElement).value) || 0);
+    const season = ($('season') as HTMLSelectElement).value;
+    const voltage = ($('voltage') as HTMLSelectElement).value;
+
+    const addKwh = (watts * hours * days) / 1000;
+    const newKwh = baseKwh + addKwh;
+
+    const base = calcBill(baseKwh, season, voltage);
+    const next = calcBill(newKwh, season, voltage);
+    const diff = next.total - base.total;
+    const perDay = days > 0 ? diff / days : 0;
+
+    $('out-diff').textContent = `+${fmt(diff)}`;
+    $('out-add-kwh').textContent = `${addKwh.toFixed(1)} kWh`;
+    $('out-per-day').textContent = fmt(perDay);
+
+    const badge = $('out-tier-badge');
+    if (next.tier === 3 && base.tier < 3) {
+      badge.textContent = `${base.tier}단계 → 3단계 누진 폭탄 주의!`;
+      badge.className = 'tier-badge danger';
+    } else if (next.tier > base.tier) {
+      badge.textContent = `${base.tier}단계 → ${next.tier}단계 상승`;
+      badge.className = 'tier-badge warn';
+    } else {
+      badge.textContent = `${base.tier}단계 → ${next.tier}단계 유지`;
+      badge.className = 'tier-badge ok';
+    }
+
+    $('out-base-kwh').textContent = `${baseKwh.toFixed(0)} kWh`;
+    $('out-base-total').textContent = fmt(base.total);
+    $('out-base-basic').textContent = fmt(base.basic);
+    $('out-base-energy').textContent = fmt(base.energy);
+    $('out-base-etc').textContent = fmt(base.etc);
+    $('out-base-tax').textContent = fmt(base.tax);
+
+    $('out-new-kwh').textContent = `${newKwh.toFixed(1)} kWh`;
+    $('out-new-total').textContent = fmt(next.total);
+    $('out-new-basic').textContent = fmt(next.basic);
+    $('out-new-energy').textContent = fmt(next.energy);
+    $('out-new-etc').textContent = fmt(next.etc);
+    $('out-new-tax').textContent = fmt(next.tax);
+  }
+
+  ['base-kwh', 'watts', 'hours', 'days', 'season', 'voltage'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (w: number, h: number, d: number, s: string) => {
+        ($('watts') as HTMLInputElement).value = String(w);
+        ($('hours') as HTMLInputElement).value = String(h);
+        ($('days') as HTMLInputElement).value = String(d);
+        ($('season') as HTMLSelectElement).value = s;
+        update();
+      };
+      if (p === 'wall-ac') setP(800, 8, 30, 'summer');
+      if (p === 'stand-ac') setP(1800, 6, 30, 'summer');
+      if (p === 'heater') setP(2000, 5, 30, 'other');
+      if (p === 'dryer') setP(1500, 2, 16, 'other');
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+
+.calc-header { margin-bottom: 24px; }
+.calc-badge {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft);
+  color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px;
+}
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn {
+  appearance: none; border: 1px solid var(--line); background: var(--bg-elev);
+  color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px;
+  border-radius: 9999px; cursor: pointer; transition: all .15s;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.calc-card {
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03);
+}
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 18px; }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .input-grid, .result-grid { grid-template-columns: 1fr; } }
+
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.hint { font-size: 11.5px; color: var(--muted); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select {
+  width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums;
+}
+.unit-box .h-input { padding-right: 46px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+.result-highlight {
+  background: var(--bg-elev); border: 2px solid var(--accent); border-radius: 16px;
+  padding: 24px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(37, 99, 235, .08);
+}
+.rh-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.rh-diff { font-size: clamp(28px, 4vw, 38px); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tier-badge { font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 9999px; }
+.tier-badge.ok { background: #dcfce7; color: #166534; }
+.tier-badge.warn { background: #fef3c7; color: #b45309; }
+.tier-badge.danger { background: #fee2e2; color: #b91c1c; }
+.rh-sub {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+  display: flex; gap: 20px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2);
+}
+.rh-sub strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 24px; }
+.result-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.result-card.primary { border-color: var(--accent); }
+.res-main { font-size: 26px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+.res-main.accent { color: var(--accent); }
+.res-rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.res-rows li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.res-rows li:last-child { border-bottom: none; }
+.res-rows span { color: var(--ink-2); }
+.res-rows strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.table-wrap { overflow-x: auto; margin-bottom: 16px; }
+.rate-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rate-table th, .rate-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.rate-table th { background: var(--bg); font-weight: 700; color: var(--ink); }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+</style>
