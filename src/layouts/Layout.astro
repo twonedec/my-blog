@@ -6,12 +6,14 @@ interface Props {
   description?: string;
   ogImage?: string;
   currentCategorySlug?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "2026년 최신 기준을 반영한 실용 계산기 모음 — 육아휴직 급여, 연차수당, 4대보험 실수령액, 아이 성장 백분위 계산기",
   ogImage,
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -34,7 +36,7 @@ const isHome = pathname === '/';
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
+  {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="generator" content={Astro.generator} />
