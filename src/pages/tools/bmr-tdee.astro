@@ -1,0 +1,281 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "기초대사량(BMR)·칼로리(TDEE)·탄단지 계산기";
+const pageDesc = "Mifflin-St Jeor 공식으로 기초대사량(BMR), BMI, 유지 칼로리(TDEE)와 감량·유지·증량 목표별 하루 탄수화물·단백질·지방(g)을 즉시 계산합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">BMR·칼로리·탄단지</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> Mifflin-St Jeor 공식 · 1끼 식단(g) 자동 환산</div>
+      <h1 class="calc-title">기초대사량(BMR)·칼로리(TDEE)·탄단지 계산기</h1>
+      <p class="calc-subtitle">
+        성별·키·몸무게·활동량과 식단 목표를 입력하면 <strong>하루 목표 섭취 칼로리</strong>와
+        <strong>탄수화물·단백질·지방 그램(g)</strong>을 하루·한 끼 기준으로 바로 보여줍니다.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">빠른 예시</span>
+      <button type="button" class="preset-btn" data-preset="m-diet">30대 남성 다이어트</button>
+      <button type="button" class="preset-btn" data-preset="f-diet">30대 여성 다이어트</button>
+      <button type="button" class="preset-btn" data-preset="bulk">린매스업 (증량)</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">신체 정보 &amp; 목표 입력</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="gender">성별</label>
+          <select id="gender" class="h-select">
+            <option value="male" selected>남성</option>
+            <option value="female">여성</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="age">만 나이</label>
+          <div class="unit-box">
+            <input type="number" id="age" class="h-input" value="34" min="15" max="90" />
+            <span class="unit">세</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="height">키</label>
+          <div class="unit-box">
+            <input type="number" id="height" class="h-input" value="175" min="120" max="220" step="0.5" />
+            <span class="unit">cm</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="weight">몸무게</label>
+          <div class="unit-box">
+            <input type="number" id="weight" class="h-input" value="78" min="30" max="200" step="0.5" />
+            <span class="unit">kg</span>
+          </div>
+        </div>
+        <div class="form-item span-2">
+          <label for="activity">평소 활동량</label>
+          <select id="activity" class="h-select">
+            <option value="1.2">매우 적음 (주로 좌식 생활, 운동 거의 안 함)</option>
+            <option value="1.375" selected>가벼운 활동 (주 1~3회 가벼운 운동)</option>
+            <option value="1.55">보통 활동 (주 3~5회 규칙적 운동)</option>
+            <option value="1.725">활발함 (주 6~7회 강도 높은 운동)</option>
+            <option value="1.9">매우 활발함 (육체노동 또는 하루 2회 운동)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="goal">식단 목표</label>
+          <select id="goal" class="h-select">
+            <option value="-400" selected>체지방 감량 (-400 kcal / 주 약 0.35kg↓)</option>
+            <option value="0">현재 체중 유지 (0 kcal)</option>
+            <option value="300">근육량 증량 (+300 kcal / 주 약 0.25kg↑)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="ratio">탄단지 비율 (탄 : 단 : 지)</label>
+          <select id="ratio" class="h-select">
+            <option value="5:3:2">균형 식단 (50% : 30% : 20%)</option>
+            <option value="4:4:2" selected>다이어트·고단백 (40% : 40% : 20%)</option>
+            <option value="2:3:5">저탄고지 (20% : 30% : 50%)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-grid cols-3">
+      <div class="result-card">
+        <span class="res-eyebrow">기초대사량 (BMR)</span>
+        <div class="res-main" id="out-bmr">0 kcal</div>
+        <span class="mini-note">아무것도 안 해도 쓰는 에너지</span>
+      </div>
+      <div class="result-card">
+        <span class="res-eyebrow">유지 칼로리 (TDEE)</span>
+        <div class="res-main" id="out-tdee">0 kcal</div>
+        <span class="tier-badge" id="out-bmi">BMI 0.0</span>
+      </div>
+      <div class="result-card primary">
+        <span class="res-eyebrow">목표 일일 섭취 칼로리</span>
+        <div class="res-main accent" id="out-target">0 kcal</div>
+        <span class="mini-note">1끼 평균 <strong id="out-meal-kcal">0 kcal</strong> (3끼 기준)</span>
+      </div>
+    </section>
+
+    <section class="calc-card">
+      <h2 class="panel-title">하루 권장 탄·단·지 (g)</h2>
+      <div class="macro-grid">
+        <div class="macro-box carb">
+          <span class="m-label">탄수화물 (4 kcal/g)</span>
+          <strong class="m-val" id="out-carb">0g</strong>
+          <span class="m-sub">1끼당 <span id="out-carb-meal">0g</span></span>
+        </div>
+        <div class="macro-box prot">
+          <span class="m-label">단백질 (4 kcal/g)</span>
+          <strong class="m-val" id="out-prot">0g</strong>
+          <span class="m-sub">1끼당 <span id="out-prot-meal">0g</span></span>
+        </div>
+        <div class="macro-box fat">
+          <span class="m-label">지방 (9 kcal/g)</span>
+          <strong class="m-val" id="out-fat">0g</strong>
+          <span class="m-sub">1끼당 <span id="out-fat-meal">0g</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>칼로리·탄단지 FAQ</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 다이어트할 때 기초대사량보다 적게 먹어도 되나요?</summary>
+          <p>기초대사량(BMR) 이하로 오래 섭취하면 근손실과 대사 저하가 생길 수 있습니다. 보통 TDEE에서 300~500kcal만 줄이고 BMR 이상을 유지하는 것이 요요를 줄이는 방법입니다.</p>
+        </details>
+        <details>
+          <summary>Q. 단백질 하루 권장량은 어느 정도가 적당한가요?</summary>
+          <p>일반 성인은 체중 1kg당 0.8~1.0g, 다이어트·근력 운동 병행 시에는 체중 1kg당 1.4~1.8g 수준을 많이 권장합니다.</p>
+        </details>
+        <details>
+          <summary>Q. BMI 기준(아시아·한국 대한비만학회)은 어떻게 되나요?</summary>
+          <p>18.5 미만 저체중, 18.5~22.9 정상, 23~24.9 과체중(비만 전단계), 25 이상 비만으로 분류합니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="diet" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="bmr-tdee" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+
+  function update() {
+    const gender = ($('gender') as HTMLSelectElement).value;
+    const age = Math.max(10, Number(($('age') as HTMLInputElement).value) || 30);
+    const height = Math.max(100, Number(($('height') as HTMLInputElement).value) || 170);
+    const weight = Math.max(25, Number(($('weight') as HTMLInputElement).value) || 65);
+    const act = Number(($('activity') as HTMLSelectElement).value) || 1.375;
+    const goal = Number(($('goal') as HTMLSelectElement).value) || 0;
+    const ratio = ($('ratio') as HTMLSelectElement).value.split(':').map(Number);
+
+    const bmr = gender === 'male'
+      ? 10 * weight + 6.25 * height - 5 * age + 5
+      : 10 * weight + 6.25 * height - 5 * age - 161;
+    const tdee = bmr * act;
+    const target = Math.max(1200, tdee + goal);
+
+    const bmi = weight / Math.pow(height / 100, 2);
+    const bmiLabel = bmi < 18.5 ? '저체중' : bmi < 23 ? '정상' : bmi < 25 ? '과체중' : '비만';
+    const bmiCls = bmi < 18.5 ? 'tier-badge warn' : bmi < 23 ? 'tier-badge ok' : bmi < 25 ? 'tier-badge warn' : 'tier-badge danger';
+
+    const sumR = ratio[0] + ratio[1] + ratio[2];
+    const carbG = (target * (ratio[0] / sumR)) / 4;
+    const protG = (target * (ratio[1] / sumR)) / 4;
+    const fatG = (target * (ratio[2] / sumR)) / 9;
+
+    $('out-bmr').textContent = `${Math.round(bmr).toLocaleString('ko-KR')} kcal`;
+    $('out-tdee').textContent = `${Math.round(tdee).toLocaleString('ko-KR')} kcal`;
+    $('out-target').textContent = `${Math.round(target).toLocaleString('ko-KR')} kcal`;
+    $('out-meal-kcal').textContent = `${Math.round(target / 3).toLocaleString('ko-KR')} kcal`;
+
+    const bmiEl = $('out-bmi');
+    bmiEl.textContent = `BMI ${bmi.toFixed(1)} (${bmiLabel})`;
+    bmiEl.className = bmiCls;
+
+    $('out-carb').textContent = `${Math.round(carbG)}g`;
+    $('out-prot').textContent = `${Math.round(protG)}g`;
+    $('out-fat').textContent = `${Math.round(fatG)}g`;
+    $('out-carb-meal').textContent = `${Math.round(carbG / 3)}g`;
+    $('out-prot-meal').textContent = `${Math.round(protG / 3)}g`;
+    $('out-fat-meal').textContent = `${Math.round(fatG / 3)}g`;
+  }
+
+  ['gender', 'age', 'height', 'weight', 'activity', 'goal', 'ratio'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (g: string, a: number, h: number, w: number, ac: string, go: string, r: string) => {
+        ($('gender') as HTMLSelectElement).value = g;
+        ($('age') as HTMLInputElement).value = String(a);
+        ($('height') as HTMLInputElement).value = String(h);
+        ($('weight') as HTMLInputElement).value = String(w);
+        ($('activity') as HTMLSelectElement).value = ac;
+        ($('goal') as HTMLSelectElement).value = go;
+        ($('ratio') as HTMLSelectElement).value = r;
+        update();
+      };
+      if (p === 'm-diet') setP('male', 34, 175, 78, '1.375', '-400', '4:4:2');
+      if (p === 'f-diet') setP('female', 32, 162, 59, '1.375', '-400', '4:4:2');
+      if (p === 'bulk') setP('male', 28, 177, 70, '1.55', '300', '5:3:2');
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+.calc-header { margin-bottom: 24px; }
+.calc-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px; }
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn { appearance: none; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 9999px; cursor: pointer; transition: all .15s; }
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+.calc-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03); }
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.form-item.span-2 { grid-column: span 2; }
+@media (max-width: 640px) { .input-grid, .result-grid.cols-3, .macro-grid { grid-template-columns: 1fr; } .form-item.span-2 { grid-column: span 1; } }
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.unit-box .h-input { padding-right: 40px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.result-grid.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.result-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.result-card.primary { border: 2px solid var(--accent); box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.res-main { font-size: 26px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.res-main.accent { color: var(--accent); }
+.mini-note { font-size: 12px; color: var(--ink-2); }
+.tier-badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 9999px; }
+.tier-badge.ok { background: #dcfce7; color: #166534; }
+.tier-badge.warn { background: #fef3c7; color: #b45309; }
+.tier-badge.danger { background: #fee2e2; color: #b91c1c; }
+.macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.macro-box { padding: 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.m-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.m-val { font-size: 28px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.macro-box.carb .m-val { color: #2563eb; }
+.macro-box.prot .m-val { color: #059669; }
+.macro-box.fat .m-val { color: #d97706; }
+.m-sub { font-size: 12.5px; color: var(--ink-2); }
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+</style>

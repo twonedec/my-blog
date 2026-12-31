@@ -1,0 +1,335 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "아기 분유·기저귀 월 비용 & 소모량 계산기";
+const pageDesc = "아기 월령별 하루 기저귀 교체 횟수, 수유 형태(완분·혼합·완모), 분유량과 물티슈 사용량을 입력하면 월 필요 팩수·캔수와 연간 육아 소모품 비용을 계산합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">분유·기저귀 비용</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 월령별 평균 소모량 반영 · 연간 지출 시뮬레이션</div>
+      <h1 class="calc-title">아기 분유·기저귀 월 비용 &amp; 소모량 계산기</h1>
+      <p class="calc-subtitle">
+        월령과 수유 형태만 고르면 <strong>한 달에 기저귀 몇 팩·분유 몇 캔</strong>이 필요한지,
+        <strong>월·연간 육아 소모품 비용</strong>이 얼마나 드는지 바로 계산해 드립니다.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">월령 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="1m">신생아 (1개월)</button>
+      <button type="button" class="preset-btn" data-preset="4m">백일 아기 (4개월)</button>
+      <button type="button" class="preset-btn" data-preset="12m">돌 아기 (12개월)</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">1. 아기 정보 &amp; 기저귀 조건</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="months">아기 월령</label>
+          <div class="unit-box">
+            <input type="number" id="months" class="h-input" value="4" min="0" max="36" step="1" />
+            <span class="unit">개월</span>
+          </div>
+          <span class="hint">변경 시 하루 기저귀·분유 권장값이 자동 세팅됩니다.</span>
+        </div>
+        <div class="form-item">
+          <label for="diaper-per-day">하루 기저귀 교체 횟수</label>
+          <div class="unit-box">
+            <input type="number" id="diaper-per-day" class="h-input" value="8" min="1" max="20" step="1" />
+            <span class="unit">장</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="diaper-price">기저귀 1팩 가격</label>
+          <div class="unit-box">
+            <input type="text" id="diaper-price" class="h-input" value="22,000" inputmode="numeric" />
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="diaper-count">기저귀 1팩당 장수</label>
+          <div class="unit-box">
+            <input type="number" id="diaper-count" class="h-input" value="60" min="10" max="200" step="1" />
+            <span class="unit">장</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="panel-title mt-24">2. 분유 &amp; 물티슈 조건</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="feeding-type">수유 형태</label>
+          <select id="feeding-type" class="h-select">
+            <option value="formula" selected>완분 (분유만)</option>
+            <option value="mixed">혼합 (모유 + 분유)</option>
+            <option value="breast">완모 (모유만 · 분유 0원)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="milk-ml">하루 분유 수유량</label>
+          <div class="unit-box">
+            <input type="number" id="milk-ml" class="h-input" value="850" min="0" max="1500" step="50" />
+            <span class="unit">ml</span>
+          </div>
+          <span class="hint">1스쿱 약 4.5g / 40ml 환산 기준</span>
+        </div>
+        <div class="form-item">
+          <label for="formula-price">분유 1캔 가격</label>
+          <div class="unit-box">
+            <input type="text" id="formula-price" class="h-input" value="32,000" inputmode="numeric" />
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="formula-gram">분유 1캔 용량</label>
+          <div class="unit-box">
+            <input type="number" id="formula-gram" class="h-input" value="800" min="200" max="2000" step="50" />
+            <span class="unit">g</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="wipe-packs">물티슈 월 사용량</label>
+          <div class="unit-box">
+            <input type="number" id="wipe-packs" class="h-input" value="10" min="0" max="50" step="1" />
+            <span class="unit">팩</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="wipe-price">물티슈 1팩 가격</label>
+          <div class="unit-box">
+            <input type="text" id="wipe-price" class="h-input" value="1,500" inputmode="numeric" />
+            <span class="unit">원</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-highlight">
+      <div class="rh-top">
+        <div>
+          <span class="res-eyebrow">월 예상 육아 소모품 총 비용 (30일 기준)</span>
+          <div class="rh-diff" id="out-monthly-total">0원</div>
+        </div>
+        <span class="tier-badge ok" id="out-yearly-total">연간 약 0원</span>
+      </div>
+    </section>
+
+    <section class="result-grid cols-3">
+      <div class="result-card">
+        <span class="res-eyebrow">기저귀</span>
+        <div class="res-main" id="out-diaper-cost">0원</div>
+        <ul class="res-rows">
+          <li><span>월 소모 장수</span><strong id="out-diaper-pcs">0장</strong></li>
+          <li><span>필요 팩수</span><strong id="out-diaper-packs">0팩</strong></li>
+          <li><span>장당 단가</span><strong id="out-diaper-unit">0원</strong></li>
+        </ul>
+      </div>
+      <div class="result-card">
+        <span class="res-eyebrow">분유</span>
+        <div class="res-main accent" id="out-formula-cost">0원</div>
+        <ul class="res-rows">
+          <li><span>월 소모량</span><strong id="out-formula-g">0g</strong></li>
+          <li><span>필요 캔수</span><strong id="out-formula-cans">0캔</strong></li>
+          <li><span>100ml당 단가</span><strong id="out-formula-unit">0원</strong></li>
+        </ul>
+      </div>
+      <div class="result-card">
+        <span class="res-eyebrow">물티슈</span>
+        <div class="res-main" id="out-wipe-cost">0원</div>
+        <ul class="res-rows">
+          <li><span>월 사용량</span><strong id="out-wipe-cnt">0팩</strong></li>
+          <li><span>연간 예상</span><strong id="out-wipe-year">0원</strong></li>
+          <li><span>일 평균 총비용</span><strong id="out-daily-all">0원</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>육아 소모품 계산 기준 &amp; FAQ</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 기저귀 핫딜을 샀을 때 적정 장당 단가는 얼마인가요?</summary>
+          <p>단계에 따라 다르지만 신생아~중형 밴드형은 200원 후반~300원 초중반, 대형~특대형 팬티형은 300원 중후반~400원 초반이면 무난한 핫딜 수준으로 봅니다.</p>
+        </details>
+        <details>
+          <summary>Q. 분유 1캔(800g)으로 며칠이나 먹나요?</summary>
+          <p>하루 850ml를 먹는 완분 아기 기준(약 96g/일) 800g 1캔당 약 8~8.5일 소모되므로 한 달에 3.5~4캔 정도가 필요합니다.</p>
+        </details>
+        <details>
+          <summary>Q. 혼합수유는 어떻게 입력하면 좋나요?</summary>
+          <p>수유 형태를 '혼합'으로 선택하면 하루 수유량에 50% 비중을 적용하거나, 실제로 분유만 먹이는 하루 총량(ml)을 직접 입력해 정확하게 계산할 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="parental" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="baby-cost" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const parseNum = (v: string) => Math.max(0, Number(String(v).replace(/[^0-9.]/g, '')) || 0);
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+
+  function recommendByMonths(m: number) {
+    if (m <= 2) return { diapers: 10, milk: 700 };
+    if (m <= 5) return { diapers: 8, milk: 850 };
+    if (m <= 9) return { diapers: 7, milk: 750 };
+    if (m <= 14) return { diapers: 6, milk: 500 };
+    return { diapers: 5, milk: 300 };
+  }
+
+  function update() {
+    const diaperPerDay = Math.max(0, Number(($('diaper-per-day') as HTMLInputElement).value) || 0);
+    const diaperPrice = parseNum(($('diaper-price') as HTMLInputElement).value);
+    const diaperCount = Math.max(1, Number(($('diaper-count') as HTMLInputElement).value) || 1);
+
+    const feedingType = ($('feeding-type') as HTMLSelectElement).value;
+    const milkMl = Math.max(0, Number(($('milk-ml') as HTMLInputElement).value) || 0);
+    const formulaPrice = parseNum(($('formula-price') as HTMLInputElement).value);
+    const formulaGram = Math.max(1, Number(($('formula-gram') as HTMLInputElement).value) || 800);
+
+    const wipePacks = Math.max(0, Number(($('wipe-packs') as HTMLInputElement).value) || 0);
+    const wipePrice = parseNum(($('wipe-price') as HTMLInputElement).value);
+
+    const diaperPcs = diaperPerDay * 30;
+    const diaperPacks = diaperPcs / diaperCount;
+    const diaperUnit = diaperPrice / diaperCount;
+    const diaperCost = diaperPacks * diaperPrice;
+
+    const milkRatio = feedingType === 'breast' ? 0 : feedingType === 'mixed' ? 0.5 : 1;
+    const effectiveMl = milkMl * milkRatio;
+    const gramsPerDay = (effectiveMl / 40) * 4.5;
+    const formulaG = gramsPerDay * 30;
+    const formulaCans = formulaG / formulaGram;
+    const formulaCost = formulaCans * formulaPrice;
+    const costPer100ml = ((100 / 40) * 4.5 / formulaGram) * formulaPrice;
+
+    const wipeCost = wipePacks * wipePrice;
+    const monthlyTotal = diaperCost + formulaCost + wipeCost;
+
+    $('out-monthly-total').textContent = fmt(monthlyTotal);
+    $('out-yearly-total').textContent = `연간 약 ${fmt(monthlyTotal * 12)}`;
+
+    $('out-diaper-cost').textContent = fmt(diaperCost);
+    $('out-diaper-pcs').textContent = `${Math.round(diaperPcs)}장`;
+    $('out-diaper-packs').textContent = `${diaperPacks.toFixed(1)}팩 (구매 ${Math.ceil(diaperPacks)}팩)`;
+    $('out-diaper-unit').textContent = fmt(diaperUnit);
+
+    $('out-formula-cost').textContent = fmt(formulaCost);
+    $('out-formula-g').textContent = `${Math.round(formulaG).toLocaleString('ko-KR')}g`;
+    $('out-formula-cans').textContent = `${formulaCans.toFixed(1)}캔 (구매 ${Math.ceil(formulaCans)}캔)`;
+    $('out-formula-unit').textContent = feedingType === 'breast' ? '0원' : fmt(costPer100ml);
+
+    $('out-wipe-cost').textContent = fmt(wipeCost);
+    $('out-wipe-cnt').textContent = `${wipePacks}팩`;
+    $('out-wipe-year').textContent = fmt(wipeCost * 12);
+    $('out-daily-all').textContent = fmt(monthlyTotal / 30);
+  }
+
+  $('months').addEventListener('change', () => {
+    const m = Math.max(0, Number(($('months') as HTMLInputElement).value) || 0);
+    const rec = recommendByMonths(m);
+    ($('diaper-per-day') as HTMLInputElement).value = String(rec.diapers);
+    ($('milk-ml') as HTMLInputElement).value = String(rec.milk);
+    update();
+  });
+
+  ['diaper-price', 'formula-price', 'wipe-price'].forEach((id) => {
+    const el = $(id) as HTMLInputElement;
+    el.addEventListener('input', update);
+    el.addEventListener('blur', () => {
+      const v = parseNum(el.value);
+      el.value = v ? v.toLocaleString('ko-KR') : '0';
+    });
+  });
+
+  ['diaper-per-day', 'diaper-count', 'feeding-type', 'milk-ml', 'formula-gram', 'wipe-packs'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (m: number, dp: number, dc: number, dpr: number, ml: number, wp: number) => {
+        ($('months') as HTMLInputElement).value = String(m);
+        ($('diaper-per-day') as HTMLInputElement).value = String(dp);
+        ($('diaper-count') as HTMLInputElement).value = String(dc);
+        ($('diaper-price') as HTMLInputElement).value = dpr.toLocaleString('ko-KR');
+        ($('feeding-type') as HTMLSelectElement).value = 'formula';
+        ($('milk-ml') as HTMLInputElement).value = String(ml);
+        ($('wipe-packs') as HTMLInputElement).value = String(wp);
+        update();
+      };
+      if (p === '1m') setP(1, 10, 68, 21000, 650, 12);
+      if (p === '4m') setP(4, 8, 60, 22000, 850, 10);
+      if (p === '12m') setP(12, 6, 46, 20500, 500, 8);
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+.calc-header { margin-bottom: 24px; }
+.calc-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px; }
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn { appearance: none; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 9999px; cursor: pointer; transition: all .15s; }
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+.calc-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03); }
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.mt-24 { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .input-grid, .result-grid.cols-3 { grid-template-columns: 1fr; } }
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.hint { font-size: 11.5px; color: var(--muted); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.unit-box .h-input { padding-right: 46px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.result-highlight { background: var(--bg-elev); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
+.rh-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.rh-diff { font-size: clamp(28px, 4vw, 38px); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tier-badge { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 9999px; background: var(--accent-soft); color: var(--accent); }
+.result-grid.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.result-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.res-main { font-size: 24px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.res-main.accent { color: var(--accent); }
+.res-rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.res-rows li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.res-rows li:last-child { border-bottom: none; }
+.res-rows span { color: var(--ink-2); }
+.res-rows strong { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+</style>

@@ -1,0 +1,306 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "예적금 만기 수령액 & 파킹통장 일복리 비교기";
+const pageDesc = "정기예금·정기적금·파킹통장 일복리의 일반과세(15.4%)·세금우대·비과세 세후 만기 수령액을 계산하고 단리·월복리·일복리 이자를 나란히 비교합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">예적금·파킹통장</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 일반과세(15.4%) · 단리/월복리/일복리 비교</div>
+      <h1 class="calc-title">예적금 만기 수령액 &amp; 파킹통장 일복리 비교기</h1>
+      <p class="calc-subtitle">
+        세금을 뗀 <strong>실제 만기 수령액</strong>과 동일 금리에서
+        <strong>단리 · 월복리 · 파킹통장 일복리</strong>가 얼마나 차이 나는지 한눈에 비교합니다.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">빠른 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="dep">예금 3,000만 (12개월 · 3.5%)</button>
+      <button type="button" class="preset-btn" data-preset="sav">적금 월 100만 (12개월 · 4.0%)</button>
+      <button type="button" class="preset-btn" data-preset="park">파킹통장 2,000만 (6개월 · 3.0%)</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">예치 조건 입력</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="prod-type">상품 유형</label>
+          <select id="prod-type" class="h-select">
+            <option value="deposit" selected>정기예금 (목돈 거치)</option>
+            <option value="savings">정기적금 (매월 적립)</option>
+            <option value="parking">파킹통장 (일복리 기준)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="amount" id="amount-label">예치 금액</label>
+          <div class="unit-box">
+            <input type="text" id="amount" class="h-input" value="3,000" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="rate">연 이자율 (세전)</label>
+          <div class="unit-box">
+            <input type="number" id="rate" class="h-input" value="3.5" min="0.1" max="20" step="0.1" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="months">예치 기간</label>
+          <div class="unit-box">
+            <input type="number" id="months" class="h-input" value="12" min="1" max="60" step="1" />
+            <span class="unit">개월</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="interest-mode">이자 방식 (예·적금 선택 시)</label>
+          <select id="interest-mode" class="h-select">
+            <option value="simple" selected>단리</option>
+            <option value="monthly">월복리</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="tax-type">과세 유형</label>
+          <select id="tax-type" class="h-select">
+            <option value="0.154" selected>일반과세 (15.4%)</option>
+            <option value="0.095">세금우대 (9.5%)</option>
+            <option value="0">비과세 (0%)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-highlight">
+      <div class="rh-top">
+        <div>
+          <span class="res-eyebrow">세후 만기 실수령액</span>
+          <div class="rh-diff" id="out-net-total">0원</div>
+        </div>
+        <span class="tier-badge ok" id="out-mode-badge">정기예금 · 단리</span>
+      </div>
+      <div class="rh-sub">
+        <span>총 원금 <strong id="out-principal">0원</strong></span>
+        <span>세전 이자 <strong id="out-gross-int">0원</strong></span>
+        <span>이자소득세 <strong id="out-tax">0원</strong></span>
+        <span>세후 이자 <strong id="out-net-int">0원</strong></span>
+      </div>
+    </section>
+
+    <section class="calc-card">
+      <h2 class="panel-title">동일 조건 이자 방식 3종 비교 (세후 기준)</h2>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr><th>방식</th><th>세전 이자</th><th>이자소득세</th><th>세후 이자</th><th>만기 실수령액</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>단리</strong></td>
+              <td id="cmp-s-gross">-</td>
+              <td id="cmp-s-tax">-</td>
+              <td id="cmp-s-net">-</td>
+              <td id="cmp-s-tot">-</td>
+            </tr>
+            <tr>
+              <td><strong>월복리</strong></td>
+              <td id="cmp-m-gross">-</td>
+              <td id="cmp-m-tax">-</td>
+              <td id="cmp-m-net">-</td>
+              <td id="cmp-m-tot">-</td>
+            </tr>
+            <tr class="best-row">
+              <td><strong>일복리 (파킹통장)</strong></td>
+              <td id="cmp-d-gross">-</td>
+              <td id="cmp-d-tax">-</td>
+              <td id="cmp-d-net">-</td>
+              <td id="cmp-d-tot">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>예적금·파킹통장 FAQ</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 같은 연 3.5% 금리라도 예금과 적금 이자가 왜 2배 가까이 차이나나요?</summary>
+          <p>정기예금은 첫날부터 전체 원금에 이자가 붙지만, 정기적금은 매달 나눠 넣기 때문에 실제 평균 예치 기간이 절반 수준으로 짧아집니다.</p>
+        </details>
+        <details>
+          <summary>Q. 파킹통장 일복리 효과는 얼마나 큰가요?</summary>
+          <p>같은 금리·기간이라면 단리 → 월복리 → 일복리 순으로 이자가 많지만, 1년 이내 소액 구간에서는 수백~수천 원 수준 차이이므로 <strong>수시 입출금 유연성과 우대금리 한도</strong>를 함께 비교하세요.</p>
+        </details>
+        <details>
+          <summary>Q. 이자소득세 15.4%는 어떻게 구성되나요?</summary>
+          <p>이자에 부과되는 소득세 14%와 지방소득세 1.4%를 합친 세율입니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="finance" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="savings-parking" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const parseNum = (v: string) => Math.max(0, Number(String(v).replace(/[^0-9.]/g, '')) || 0);
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+
+  function calcInterest(prodType: string, amount: number, rate: number, months: number, mode: string) {
+    const isSav = prodType === 'savings';
+    const principal = isSav ? amount * months : amount;
+    let gross = 0;
+
+    if (!isSav) {
+      if (mode === 'simple') gross = amount * rate * (months / 12);
+      else if (mode === 'monthly') gross = amount * (Math.pow(1 + rate / 12, months) - 1);
+      else gross = amount * (Math.pow(1 + rate / 365, Math.round(months * 30.4167)) - 1);
+    } else {
+      if (mode === 'simple') {
+        gross = amount * (months * (months + 1) / 2) * (rate / 12);
+      } else if (mode === 'monthly') {
+        let bal = 0;
+        for (let m = 0; m < months; m++) bal = (bal + amount) * (1 + rate / 12);
+        gross = bal - principal;
+      } else {
+        const daysPerM = 30.4167;
+        const rD = rate / 365;
+        let bal = 0;
+        for (let m = 0; m < months; m++) bal = (bal + amount) * Math.pow(1 + rD, daysPerM);
+        gross = bal - principal;
+      }
+    }
+    return { principal, gross };
+  }
+
+  function update() {
+    const prodType = ($('prod-type') as HTMLSelectElement).value;
+    const amount = parseNum(($('amount') as HTMLInputElement).value) * 10_000;
+    const rate = Math.max(0, Number(($('rate') as HTMLInputElement).value) || 0) / 100;
+    const months = Math.min(120, Math.max(1, Number(($('months') as HTMLInputElement).value) || 12));
+    const selMode = ($('interest-mode') as HTMLSelectElement).value;
+    const taxRate = Number(($('tax-type') as HTMLSelectElement).value);
+
+    $('amount-label').textContent = prodType === 'savings' ? '월 납입 금액' : '예치 금액';
+
+    const activeMode = prodType === 'parking' ? 'daily' : selMode;
+    const res = calcInterest(prodType, amount, rate, months, activeMode);
+    const tax = res.gross * taxRate;
+    const netInt = res.gross - tax;
+
+    const typeName = prodType === 'savings' ? '정기적금' : prodType === 'parking' ? '파킹통장' : '정기예금';
+    const modeName = activeMode === 'daily' ? '일복리' : activeMode === 'monthly' ? '월복리' : '단리';
+
+    $('out-mode-badge').textContent = `${typeName} · ${modeName}`;
+    $('out-principal').textContent = fmt(res.principal);
+    $('out-gross-int').textContent = fmt(res.gross);
+    $('out-tax').textContent = `-${fmt(tax)}`;
+    $('out-net-int').textContent = fmt(netInt);
+    $('out-net-total').textContent = fmt(res.principal + netInt);
+
+    const fillRow = (prefix: string, mode: string) => {
+      const r = calcInterest(prodType, amount, rate, months, mode);
+      const t = r.gross * taxRate;
+      const n = r.gross - t;
+      $(`cmp-${prefix}-gross`).textContent = fmt(r.gross);
+      $(`cmp-${prefix}-tax`).textContent = fmt(t);
+      $(`cmp-${prefix}-net`).textContent = fmt(n);
+      $(`cmp-${prefix}-tot`).textContent = fmt(r.principal + n);
+    };
+    fillRow('s', 'simple');
+    fillRow('m', 'monthly');
+    fillRow('d', 'daily');
+  }
+
+  const amtEl = $('amount') as HTMLInputElement;
+  amtEl.addEventListener('input', update);
+  amtEl.addEventListener('blur', () => {
+    const v = parseNum(amtEl.value);
+    amtEl.value = v ? v.toLocaleString('ko-KR') : '0';
+  });
+
+  ['prod-type', 'rate', 'months', 'interest-mode', 'tax-type'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (t: string, a: number, m: number, r: number) => {
+        ($('prod-type') as HTMLSelectElement).value = t;
+        ($('amount') as HTMLInputElement).value = a.toLocaleString('ko-KR');
+        ($('months') as HTMLInputElement).value = String(m);
+        ($('rate') as HTMLInputElement).value = String(r);
+        update();
+      };
+      if (p === 'dep') setP('deposit', 3000, 12, 3.5);
+      if (p === 'sav') setP('savings', 100, 12, 4.0);
+      if (p === 'park') setP('parking', 2000, 6, 3.0);
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+.calc-header { margin-bottom: 24px; }
+.calc-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px; }
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn { appearance: none; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 9999px; cursor: pointer; transition: all .15s; }
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+.calc-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03); }
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .input-grid { grid-template-columns: 1fr; } }
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.unit-box .h-input { padding-right: 46px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.result-highlight { background: var(--bg-elev); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
+.rh-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.rh-diff { font-size: clamp(28px, 4vw, 38px); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tier-badge.ok { background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 9999px; }
+.rh-sub { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); }
+.rh-sub strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+.comp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.comp-table th, .comp-table td { padding: 12px 10px; border: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.comp-table th:first-child, .comp-table td:first-child { text-align: left; }
+.comp-table th { background: var(--bg); color: var(--ink); font-weight: 700; }
+.comp-table .best-row { background: rgba(37, 99, 235, .04); }
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+</style>

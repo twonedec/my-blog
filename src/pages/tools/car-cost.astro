@@ -1,0 +1,307 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "신차·중고차 취등록세·할부·월 유류비 계산기";
+const pageDesc = "차량 가격과 차종(경차·하이브리드·전기차 감면)별 취등록세, 채권 할인, 초기 필요 현금, 월 할부금과 월 유류비까지 한 번에 계산합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">자동차 취등록세·유지비</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 경차·하이브리드·전기차 감면 반영</div>
+      <h1 class="calc-title">신차·중고차 취등록세·할부·월 유류비 계산기</h1>
+      <p class="calc-subtitle">
+        차량가 외에 실제로 들어가는 <strong>취등록세·채권 할인·초기 현금</strong>과
+        <strong>매달 나가는 할부금+유류비</strong>를 한눈에 확인하세요.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">빠른 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="sedan">준중형 신차 (2,800만)</button>
+      <button type="button" class="preset-btn" data-preset="hev">하이브리드 SUV (4,200만)</button>
+      <button type="button" class="preset-btn" data-preset="ev">전기차 (4,800만)</button>
+      <button type="button" class="preset-btn" data-preset="light">중고 경차 (1,200만)</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">1. 차량 &amp; 등록 비용</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="car-price">차량 가격 (공급가 기준)</label>
+          <div class="unit-box">
+            <input type="text" id="car-price" class="h-input" value="2,800" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="car-type">차종 (취득세율·감면)</label>
+          <select id="car-type" class="h-select">
+            <option value="normal" selected>일반 승용 (7%)</option>
+            <option value="light">경차 (4% · 최대 75만원 감면)</option>
+            <option value="hev">하이브리드 (7% · 40만원 감면)</option>
+            <option value="ev">전기차 (7% · 140만원 감면)</option>
+            <option value="van">화물·승합 (5%)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="bond-rate">채권(공채) 할인비용 비율</label>
+          <div class="unit-box">
+            <input type="number" id="bond-rate" class="h-input" value="0.5" min="0" max="5" step="0.1" />
+            <span class="unit">%</span>
+          </div>
+          <span class="hint">지역·배기량별 상이 (보통 0~1% 수준)</span>
+        </div>
+        <div class="form-item">
+          <label for="extra-cost">번호판·등록 대행 등 부대비용</label>
+          <div class="unit-box">
+            <input type="number" id="extra-cost" class="h-input" value="30" min="0" max="300" step="5" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="panel-title mt-24">2. 할부 &amp; 월 유류비</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="down-pay">선납금 (초기 지불 원금)</label>
+          <div class="unit-box">
+            <input type="text" id="down-pay" class="h-input" value="800" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="loan-months">할부 기간</label>
+          <select id="loan-months" class="h-select">
+            <option value="0">일시불 (할부 없음)</option>
+            <option value="24">24개월</option>
+            <option value="36">36개월</option>
+            <option value="48">48개월</option>
+            <option value="60" selected>60개월</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="loan-rate">할부 연 이자율</label>
+          <div class="unit-box">
+            <input type="number" id="loan-rate" class="h-input" value="5.2" min="0" max="20" step="0.1" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="km-month">월 평균 주행거리</label>
+          <div class="unit-box">
+            <input type="number" id="km-month" class="h-input" value="1200" min="0" max="10000" step="100" />
+            <span class="unit">km</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="fuel-eff">복합 연비 (전기차는 km/kWh)</label>
+          <div class="unit-box">
+            <input type="number" id="fuel-eff" class="h-input" value="13.5" min="1" max="50" step="0.5" />
+            <span class="unit">km/L</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="fuel-price">유가 (전기차는 충전 단가)</label>
+          <div class="unit-box">
+            <input type="number" id="fuel-price" class="h-input" value="1650" min="50" max="3000" step="10" />
+            <span class="unit">원</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-grid">
+      <div class="result-card primary">
+        <span class="res-eyebrow">출고 시 초기 필요 현금</span>
+        <div class="res-main accent" id="out-initial">0원</div>
+        <ul class="res-rows">
+          <li><span>취득세 (감면 반영)</span><strong id="out-tax">0원</strong></li>
+          <li><span>채권 할인비용(추정)</span><strong id="out-bond">0원</strong></li>
+          <li><span>등록·부대비용</span><strong id="out-extra">0원</strong></li>
+          <li><span>선납금</span><strong id="out-down">0원</strong></li>
+        </ul>
+      </div>
+      <div class="result-card">
+        <span class="res-eyebrow">월 총 유지비 (할부 + 유류비)</span>
+        <div class="res-main" id="out-monthly-all">0원</div>
+        <ul class="res-rows">
+          <li><span>할부 원금</span><strong id="out-principal">0원</strong></li>
+          <li><span>월 할부 납입금</span><strong id="out-monthly-loan">0원</strong></li>
+          <li><span>총 할부 이자</span><strong id="out-total-int">0원</strong></li>
+          <li><span>월 예상 유류비(충전비)</span><strong id="out-fuel">0원</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>자동차 취등록세·유지비 FAQ</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 신차와 중고차 취득세율이 다른가요?</summary>
+          <p>세율 자체는 동일합니다(일반 승용 7%, 경차 4%, 화물·승합 5%). 다만 중고차는 과세표준이 매매계약서 금액과 국세청 시가표준액 중 높은 금액으로 잡힙니다.</p>
+        </details>
+        <details>
+          <summary>Q. 전기차·하이브리드 취득세 감면은 변동될 수 있나요?</summary>
+          <p>친환경차 세제 혜택은 연도별 일몰·개정에 따라 한도가 달라집니다. 위 계산기는 참고용 시뮬레이션이며 실제 고지액은 지자체 차량등록사업소 기준을 따릅니다.</p>
+        </details>
+        <details>
+          <summary>Q. 보험료·자동차세는 포함되지 않았나요?</summary>
+          <p>자동차보험료는 연령·경력에 따라 편차가 커 제외했습니다. 월 체감 유지비 계산 시 위 결과에 보험료·자동차세(월 환산 약 5~15만원)를 더해 보세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="car" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="car-cost" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const parseNum = (v: string) => Math.max(0, Number(String(v).replace(/[^0-9.]/g, '')) || 0);
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+
+  function update() {
+    const carPrice = parseNum(($('car-price') as HTMLInputElement).value) * 10_000;
+    const carType = ($('car-type') as HTMLSelectElement).value;
+    const bondRate = Math.max(0, Number(($('bond-rate') as HTMLInputElement).value) || 0) / 100;
+    const extraCost = Math.max(0, Number(($('extra-cost') as HTMLInputElement).value) || 0) * 10_000;
+    const downPay = Math.min(carPrice, parseNum(($('down-pay') as HTMLInputElement).value) * 10_000);
+    const months = Number(($('loan-months') as HTMLSelectElement).value) || 0;
+    const rate = Math.max(0, Number(($('loan-rate') as HTMLInputElement).value) || 0) / 100 / 12;
+    const kmMonth = Math.max(0, Number(($('km-month') as HTMLInputElement).value) || 0);
+    const fuelEff = Math.max(0.1, Number(($('fuel-eff') as HTMLInputElement).value) || 10);
+    const fuelPrice = Math.max(0, Number(($('fuel-price') as HTMLInputElement).value) || 0);
+
+    let taxRate = 0.07;
+    let discount = 0;
+    if (carType === 'light') { taxRate = 0.04; discount = 750_000; }
+    else if (carType === 'hev') { taxRate = 0.07; discount = 400_000; }
+    else if (carType === 'ev') { taxRate = 0.07; discount = 1_400_000; }
+    else if (carType === 'van') { taxRate = 0.05; }
+
+    const tax = Math.max(0, carPrice * taxRate - discount);
+    const bond = carPrice * bondRate;
+    const initial = downPay + tax + bond + extraCost;
+
+    const principal = Math.max(0, carPrice - downPay);
+    let monthlyLoan = 0;
+    let totalInterest = 0;
+    if (months > 0 && principal > 0) {
+      if (rate === 0) {
+        monthlyLoan = principal / months;
+      } else {
+        const f = Math.pow(1 + rate, months);
+        monthlyLoan = (principal * rate * f) / (f - 1);
+      }
+      totalInterest = Math.max(0, monthlyLoan * months - principal);
+    }
+
+    const monthlyFuel = (kmMonth / fuelEff) * fuelPrice;
+    const monthlyAll = monthlyLoan + monthlyFuel;
+
+    $('out-initial').textContent = fmt(initial);
+    $('out-tax').textContent = fmt(tax);
+    $('out-bond').textContent = fmt(bond);
+    $('out-extra').textContent = fmt(extraCost);
+    $('out-down').textContent = fmt(downPay);
+
+    $('out-monthly-all').textContent = fmt(monthlyAll);
+    $('out-principal').textContent = fmt(principal);
+    $('out-monthly-loan').textContent = fmt(monthlyLoan);
+    $('out-total-int').textContent = fmt(totalInterest);
+    $('out-fuel').textContent = fmt(monthlyFuel);
+  }
+
+  ['car-price', 'down-pay'].forEach((id) => {
+    const el = $(id) as HTMLInputElement;
+    el.addEventListener('input', update);
+    el.addEventListener('blur', () => {
+      const v = parseNum(el.value);
+      el.value = v ? v.toLocaleString('ko-KR') : '0';
+    });
+  });
+  ['car-type', 'bond-rate', 'extra-cost', 'loan-months', 'loan-rate', 'km-month', 'fuel-eff', 'fuel-price'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (pr: number, ty: string, dn: number, eff: number, fp: number, br: number) => {
+        ($('car-price') as HTMLInputElement).value = pr.toLocaleString('ko-KR');
+        ($('car-type') as HTMLSelectElement).value = ty;
+        ($('down-pay') as HTMLInputElement).value = dn.toLocaleString('ko-KR');
+        ($('fuel-eff') as HTMLInputElement).value = String(eff);
+        ($('fuel-price') as HTMLInputElement).value = String(fp);
+        ($('bond-rate') as HTMLInputElement).value = String(br);
+        update();
+      };
+      if (p === 'sedan') setP(2800, 'normal', 800, 13.5, 1650, 0.5);
+      if (p === 'hev') setP(4200, 'hev', 1200, 16.5, 1650, 0.3);
+      if (p === 'ev') setP(4800, 'ev', 1500, 5.2, 340, 0);
+      if (p === 'light') setP(1200, 'light', 300, 15.0, 1650, 0);
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+.calc-header { margin-bottom: 24px; }
+.calc-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px; }
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn { appearance: none; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 9999px; cursor: pointer; transition: all .15s; }
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+.calc-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03); }
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.mt-24 { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .input-grid, .result-grid { grid-template-columns: 1fr; } }
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.hint { font-size: 11.5px; color: var(--muted); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.unit-box .h-input { padding-right: 54px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 24px; }
+.result-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.result-card.primary { border: 2px solid var(--accent); box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.res-main { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+.res-main.accent { color: var(--accent); }
+.res-rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.res-rows li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+.res-rows li:last-child { border-bottom: none; }
+.res-rows span { color: var(--ink-2); }
+.res-rows strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+</style>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { TOOLS } from '../data/tools';
 
 interface Props {
   title: string;
@@ -28,14 +29,7 @@ const navTools = [
 ];
 
 const footerTools = [
-  { href: '/tools/parental-leave/', label: '육아휴직' },
-  { href: '/tools/annual-leave/', label: '연차수당' },
-  { href: '/tools/4insur/', label: '4대보험' },
-  { href: '/tools/growth/', label: '성장 백분위' },
-  { href: '/tools/severance-unemployment/', label: '퇴직금·실업급여' },
-  { href: '/tools/electricity-bill/', label: '전기요금 누진세' },
-  { href: '/tools/loan-dsr/', label: '대출·DSR' },
-  { href: '/tools/weekly-holiday-pay/', label: '주휴·야간수당' },
+  ...TOOLS.map((t) => ({ href: t.href, label: t.shortTitle })),
   { href: '/deals/goldbox/', label: '골드박스 특가' },
   { href: '/deals/price-tracker/', label: '가격 변동기' },
 ];

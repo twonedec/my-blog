@@ -1,0 +1,281 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "가족 간 증여세 면제한도 & 예상 세액 계산기";
+const pageDesc = "배우자(6억), 성인자녀(5천만), 미성년자녀(2천만) 10년 증여재산공제와 혼인·출산 추가 공제(1억), 자진신고 3% 세액공제까지 자동 계산합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">가족 간 증여세</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 10년 공제 한도 · 혼인/출산 1억 추가 공제</div>
+      <h1 class="calc-title">가족 간 증여세 면제한도 &amp; 예상 세액 계산기</h1>
+      <p class="calc-subtitle">
+        가족 관계와 기증여액만 넣으면 <strong>면제 한도 잔여액</strong>과
+        <strong>최종 납부할 예상 증여세(신고세액공제 3% 반영)</strong>를 즉시 계산합니다.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">빠른 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="adult">성인자녀 1억 증여</button>
+      <button type="button" class="preset-btn" data-preset="wedding">결혼자금 1.5억 (혼인공제)</button>
+      <button type="button" class="preset-btn" data-preset="spouse">배우자 7억 증여</button>
+      <button type="button" class="preset-btn" data-preset="minor">미성년자녀 5천만</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">증여 정보 입력</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="relation">증여자 관계 (수증자 기준)</label>
+          <select id="relation" class="h-select">
+            <option value="60000">배우자 (10년 6억원 공제)</option>
+            <option value="5000" selected>성인 자녀 ← 부모·조부모 (5천만원)</option>
+            <option value="2000">미성년 자녀 ← 부모·조부모 (2천만원)</option>
+            <option value="5000-up">부모 ← 자녀 (직계비속, 5천만원)</option>
+            <option value="1000">기타 친족 (사위·며느리·형제, 1천만원)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="gift-amount">이번 증여 금액 <span class="kor-hint" id="gift-kor">(1억원)</span></label>
+          <div class="unit-box">
+            <input type="text" id="gift-amount" class="h-input" value="10,000" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="prev-gift">10년 이내 동일 그룹 기증여 합산액</label>
+          <div class="unit-box">
+            <input type="text" id="prev-gift" class="h-input" value="0" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item checkbox-stack">
+          <label class="check-label">
+            <input type="checkbox" id="marriage-ded" />
+            <span>혼인·출산 증여재산공제 (+1억원, 직계존속 한정)</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="self-report" checked />
+            <span>기한 내 자진신고 세액공제 (산출세액 3% 할인)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-highlight">
+      <div class="rh-top">
+        <div>
+          <span class="res-eyebrow">최종 납부 예상 증여세</span>
+          <div class="rh-diff" id="out-final-tax">0원</div>
+        </div>
+        <span class="tier-badge ok" id="out-tax-badge">세율 10% 구간</span>
+      </div>
+      <div class="rh-sub">
+        <span>총 공제 한도 <strong id="out-ded">0원</strong></span>
+        <span>과세표준 <strong id="out-base">0원</strong></span>
+        <span>산출세액 <strong id="out-calc-tax">0원</strong></span>
+        <span>자진신고 공제 <strong id="out-disc">0원</strong></span>
+        <span>잔여 면제 한도 <strong id="out-remain">0원</strong></span>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>증여세 누진세율표 &amp; FAQ</h2>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <thead>
+            <tr><th>과세표준</th><th>세율</th><th>누진공제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1억원 이하</td><td>10%</td><td>-</td></tr>
+            <tr><td>1억 초과 ~ 5억원 이하</td><td>20%</td><td>1,000만원</td></tr>
+            <tr><td>5억 초과 ~ 10억원 이하</td><td>30%</td><td>6,000만원</td></tr>
+            <tr><td>10억 초과 ~ 30억원 이하</td><td>40%</td><td>1억 6,000만원</td></tr>
+            <tr><td>30억원 초과</td><td>50%</td><td>4억 6,000만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 혼인·출산 증여재산공제 1억원은 기본 5천만원과 중복되나요?</summary>
+          <p>네. 직계존속(부모·조부모)으로부터 증여받을 때 기본 공제(성인 5천만원)에 더해 혼인 전후 2년 또는 출산 후 2년 내 <strong>추가 1억원</strong>(총 1억 5천만원)까지 비과세됩니다.</p>
+        </details>
+        <details>
+          <summary>Q. 증여세 신고 기한은 언제까지인가요?</summary>
+          <p>증여일이 속하는 달의 말일로부터 <strong>3개월 이내</strong>에 홈택스 등으로 자진신고해야 산출세액의 3% 공제를 받을 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>Q. 면제 한도 이내로 증여해도 신고해야 하나요?</summary>
+          <p>세액이 0원이라도 자금출처 소명이나 10년 기산점 입증을 위해 국세청 홈택스에 무료로 증여 신고를 남겨두는 것이 유리합니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="finance" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="gift-tax" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const parseNum = (v: string) => Math.max(0, Number(String(v).replace(/[^0-9.]/g, '')) || 0);
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+  const fmtMan = (won: number) => {
+    const man = Math.round(won / 10_000);
+    if (man >= 10_000) {
+      const eok = Math.floor(man / 10_000);
+      const rest = man % 10_000;
+      return rest > 0 ? `${eok}억 ${rest.toLocaleString('ko-KR')}만원` : `${eok}억원`;
+    }
+    return `${man.toLocaleString('ko-KR')}만원`;
+  };
+
+  function update() {
+    const relVal = ($('relation') as HTMLSelectElement).value;
+    const baseDedMan = Number(relVal.split('-')[0]) || 5000;
+    const canMarriage = relVal === '5000' || relVal === '2000';
+    const marriageEl = $('marriage-ded') as HTMLInputElement;
+    marriageEl.disabled = !canMarriage;
+    if (!canMarriage) marriageEl.checked = false;
+
+    const marriageDed = canMarriage && marriageEl.checked ? 100_000_000 : 0;
+    const totalDed = baseDedMan * 10_000 + marriageDed;
+
+    const gift = parseNum(($('gift-amount') as HTMLInputElement).value) * 10_000;
+    const prev = parseNum(($('prev-gift') as HTMLInputElement).value) * 10_000;
+    const selfReport = ($('self-report') as HTMLInputElement).checked;
+
+    $('gift-kor').textContent = `(${fmtMan(gift)})`;
+
+    const combined = gift + prev;
+    const taxBase = Math.max(0, combined - totalDed);
+    const remainDed = Math.max(0, totalDed - combined);
+
+    let rate = 0;
+    let prog = 0;
+    if (taxBase === 0) { rate = 0; prog = 0; }
+    else if (taxBase <= 100_000_000) { rate = 0.1; prog = 0; }
+    else if (taxBase <= 500_000_000) { rate = 0.2; prog = 10_000_000; }
+    else if (taxBase <= 1_000_000_000) { rate = 0.3; prog = 60_000_000; }
+    else if (taxBase <= 3_000_000_000) { rate = 0.4; prog = 160_000_000; }
+    else { rate = 0.5; prog = 460_000_000; }
+
+    const calcTax = Math.max(0, taxBase * rate - prog);
+    const prevTaxBase = Math.max(0, prev - totalDed);
+    let prevTax = 0;
+    if (prevTaxBase > 0) {
+      let pr = 0.1, pp = 0;
+      if (prevTaxBase > 3_000_000_000) { pr = 0.5; pp = 460_000_000; }
+      else if (prevTaxBase > 1_000_000_000) { pr = 0.4; pp = 160_000_000; }
+      else if (prevTaxBase > 500_000_000) { pr = 0.3; pp = 60_000_000; }
+      else if (prevTaxBase > 100_000_000) { pr = 0.2; pp = 10_000_000; }
+      prevTax = Math.max(0, prevTaxBase * pr - pp);
+    }
+
+    const thisTax = Math.max(0, calcTax - prevTax);
+    const disc = selfReport ? thisTax * 0.03 : 0;
+    const finalTax = Math.max(0, thisTax - disc);
+
+    $('out-final-tax').textContent = fmt(finalTax);
+    $('out-tax-badge').textContent = taxBase === 0 ? '비과세 (세금 0원)' : `적용 세율 ${Math.round(rate * 100)}% 구간`;
+    $('out-ded').textContent = fmtMan(totalDed);
+    $('out-base').textContent = fmtMan(taxBase);
+    $('out-calc-tax').textContent = fmt(thisTax);
+    $('out-disc').textContent = `-${fmt(disc)}`;
+    $('out-remain').textContent = fmtMan(remainDed);
+  }
+
+  ['gift-amount', 'prev-gift'].forEach((id) => {
+    const el = $(id) as HTMLInputElement;
+    el.addEventListener('input', update);
+    el.addEventListener('blur', () => {
+      const v = parseNum(el.value);
+      el.value = v ? v.toLocaleString('ko-KR') : '0';
+    });
+  });
+  ['relation', 'marriage-ded', 'self-report'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (rel: string, g: number, wed: boolean) => {
+        ($('relation') as HTMLSelectElement).value = rel;
+        ($('gift-amount') as HTMLInputElement).value = g.toLocaleString('ko-KR');
+        ($('prev-gift') as HTMLInputElement).value = '0';
+        ($('marriage-ded') as HTMLInputElement).checked = wed;
+        ($('self-report') as HTMLInputElement).checked = true;
+        update();
+      };
+      if (p === 'adult') setP('5000', 10_000, false);
+      if (p === 'wedding') setP('5000', 15_000, true);
+      if (p === 'spouse') setP('60000', 70_000, false);
+      if (p === 'minor') setP('2000', 5_000, false);
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+.calc-header { margin-bottom: 24px; }
+.calc-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px; }
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn { appearance: none; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 9999px; cursor: pointer; transition: all .15s; }
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+.calc-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03); }
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .input-grid { grid-template-columns: 1fr; } }
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.kor-hint { color: var(--accent); font-weight: 700; }
+.checkbox-stack { justify-content: center; gap: 10px; }
+.check-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink); }
+.check-label input { width: 16px; height: 16px; accent-color: var(--accent); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.unit-box .h-input { padding-right: 46px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.result-highlight { background: var(--bg-elev); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
+.rh-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.rh-diff { font-size: clamp(28px, 4vw, 38px); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tier-badge.ok { background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 9999px; }
+.rh-sub { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-2); }
+.rh-sub strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.table-wrap { overflow-x: auto; margin-bottom: 16px; }
+.rate-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rate-table th, .rate-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.rate-table th { background: var(--bg); font-weight: 700; color: var(--ink); }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+</style>

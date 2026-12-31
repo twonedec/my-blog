@@ -1,0 +1,327 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "부동산 취득세·중개보수(복비) 통합 계산기";
+const pageDesc = "매매·전세·월세 거래금액, 보유 주택 수, 전용면적(85㎡ 이하/초과)에 따른 취득세(지방교육세·농특세 포함)와 법정 상한 중개보수(복비)를 한 번에 계산합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">취득세·중개보수</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 주택 수·면적별 취득세 + 법정 상한 중개보수</div>
+      <h1 class="calc-title">부동산 취득세·중개보수(복비) 통합 계산기</h1>
+      <p class="calc-subtitle">
+        매매·전세·월세 계약 전 꼭 확인해야 하는 <strong>취득세(지방교육세·농특세 포함)</strong>와
+        <strong>법정 상한 중개보수(부가세 포함)</strong>를 한 화면에서 바로 계산합니다.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">빠른 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="buy5">5억 아파트 매매</button>
+      <button type="button" class="preset-btn" data-preset="buy8">8억 아파트 매매</button>
+      <button type="button" class="preset-btn" data-preset="buy12">12억 아파트 매매</button>
+      <button type="button" class="preset-btn" data-preset="jeonse4">4억 전세 계약</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">거래 조건 입력</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="deal-type">거래 유형</label>
+          <select id="deal-type" class="h-select">
+            <option value="buy" selected>매매</option>
+            <option value="jeonse">전세</option>
+            <option value="monthly">월세</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="deal-amount">거래금액 / 보증금 <span class="kor-hint" id="amt-kor">(8억원)</span></label>
+          <div class="unit-box">
+            <input type="text" id="deal-amount" class="h-input" value="80,000" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item" id="monthly-rent-wrap" hidden>
+          <label for="monthly-rent">월세 금액</label>
+          <div class="unit-box">
+            <input type="text" id="monthly-rent" class="h-input" value="100" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+          <span class="hint">환산보증금 = 보증금 + 월세×100 (5천만 미만 시 ×70)</span>
+        </div>
+        <div class="form-item buy-only">
+          <label for="house-count">취득 후 보유 주택 수</label>
+          <select id="house-count" class="h-select">
+            <option value="1" selected>1주택 (일반 누진 1~3%)</option>
+            <option value="2-normal">2주택 (비조정지역 1~3%)</option>
+            <option value="2-adj">2주택 (조정대상지역 중과 8%)</option>
+            <option value="3plus">3주택 이상 (중과 12% 가정)</option>
+          </select>
+        </div>
+        <div class="form-item buy-only">
+          <label for="area-size">전용면적</label>
+          <select id="area-size" class="h-select">
+            <option value="small" selected>85㎡ 이하 (농특세 비과세)</option>
+            <option value="large">85㎡ 초과 (농특세 0.2% 부과)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="vat-include">중개보수 부가가치세(10%)</label>
+          <select id="vat-include" class="h-select">
+            <option value="yes" selected>포함 (일반과세 부동산 기준)</option>
+            <option value="no">미포함 (간이과세 또는 세전 기준)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-highlight">
+      <div class="rh-top">
+        <div>
+          <span class="res-eyebrow">예상 총 부대비용 (취득세 + 중개보수)</span>
+          <div class="rh-diff" id="out-grand-total">0원</div>
+        </div>
+        <span class="tier-badge ok" id="out-rate-badge">적용 취득세율 0%</span>
+      </div>
+    </section>
+
+    <section class="result-grid">
+      <div class="result-card primary">
+        <span class="res-eyebrow">취득세 합계 (매매 시)</span>
+        <div class="res-main accent" id="out-tax-total">0원</div>
+        <ul class="res-rows">
+          <li><span>본 취득세</span><strong id="out-acq-tax">0원</strong></li>
+          <li><span>지방교육세</span><strong id="out-edu-tax">0원</strong></li>
+          <li><span>농어촌특별세</span><strong id="out-rural-tax">0원</strong></li>
+        </ul>
+      </div>
+      <div class="result-card">
+        <span class="res-eyebrow">법정 상한 중개보수 (복비)</span>
+        <div class="res-main" id="out-broker-total">0원</div>
+        <ul class="res-rows">
+          <li><span>적용 상한 요율</span><strong id="out-broker-rate">-</strong></li>
+          <li><span>환산 거래금액</span><strong id="out-broker-base">0원</strong></li>
+          <li><span>중개보수 (VAT 별도)</span><strong id="out-broker-net">0원</strong></li>
+          <li><span>부가가치세 (10%)</span><strong id="out-broker-vat">0원</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>부동산 세금·복비 FAQ</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 6억~9억 사이 주택 취득세율은 어떻게 계산되나요?</summary>
+          <p><code>(취득가액(억원) × 2 ÷ 3 - 3) ÷ 100</code> 선형 공식이 적용됩니다. 예를 들어 7.5억 원이면 정확히 2.0%입니다.</p>
+        </details>
+        <details>
+          <summary>Q. 중개보수는 상한 요율만큼 무조건 다 내야 하나요?</summary>
+          <p>아닙니다. 표시된 금액은 법정 <strong>상한액</strong>이며, 계약 전 중개사와 협의해 상한 이내에서 자유롭게 정할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>Q. 생애최초 주택 구입 취득세 감면은 별도인가요?</summary>
+          <p>생애최초 감면(최대 200만원) 등 정책 감면은 요건에 따라 별도 신청 시 적용되므로, 위 금액에서 감면 예상액을 차감해 보시면 됩니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="moving" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="real-estate-tax" />
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const parseNum = (v: string) => Math.max(0, Number(String(v).replace(/[^0-9.]/g, '')) || 0);
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+  const fmtMan = (won: number) => {
+    const man = Math.round(won / 10_000);
+    if (man >= 10_000) {
+      const eok = Math.floor(man / 10_000);
+      const rest = man % 10_000;
+      return rest > 0 ? `${eok}억 ${rest.toLocaleString('ko-KR')}만원` : `${eok}억원`;
+    }
+    return `${man.toLocaleString('ko-KR')}만원`;
+  };
+
+  function calcBroker(dealType: string, amount: number, rent: number) {
+    let base = amount;
+    if (dealType === 'monthly') {
+      base = amount + rent * 100;
+      if (base < 50_000_000) base = amount + rent * 70;
+    }
+
+    let rate = 0;
+    let cap: number | null = null;
+    if (dealType === 'buy') {
+      if (base < 50_000_000) { rate = 0.006; cap = 250_000; }
+      else if (base < 200_000_000) { rate = 0.005; cap = 800_000; }
+      else if (base < 900_000_000) { rate = 0.004; }
+      else if (base < 1_200_000_000) { rate = 0.005; }
+      else if (base < 1_500_000_000) { rate = 0.006; }
+      else { rate = 0.007; }
+    } else {
+      if (base < 50_000_000) { rate = 0.005; cap = 200_000; }
+      else if (base < 100_000_000) { rate = 0.004; cap = 300_000; }
+      else if (base < 600_000_000) { rate = 0.003; }
+      else if (base < 1_200_000_000) { rate = 0.004; }
+      else if (base < 1_500_000_000) { rate = 0.005; }
+      else { rate = 0.006; }
+    }
+    let fee = base * rate;
+    if (cap !== null) fee = Math.min(fee, cap);
+    return { base, rate, fee, cap };
+  }
+
+  function update() {
+    const dealType = ($('deal-type') as HTMLSelectElement).value;
+    const amount = parseNum(($('deal-amount') as HTMLInputElement).value) * 10_000;
+    const rent = parseNum(($('monthly-rent') as HTMLInputElement).value) * 10_000;
+    const houseCount = ($('house-count') as HTMLSelectElement).value;
+    const isLarge = ($('area-size') as HTMLSelectElement).value === 'large';
+    const vatInclude = ($('vat-include') as HTMLSelectElement).value === 'yes';
+
+    $('amt-kor').textContent = `(${fmtMan(amount)})`;
+    ($('monthly-rent-wrap') as HTMLElement).hidden = dealType !== 'monthly';
+    document.querySelectorAll<HTMLElement>('.buy-only').forEach((el) => {
+      el.style.display = dealType === 'buy' ? '' : 'none';
+    });
+
+    let acqRate = 0;
+    let acqTax = 0;
+    let eduTax = 0;
+    let ruralTax = 0;
+
+    if (dealType === 'buy') {
+      if (houseCount === '2-adj') {
+        acqRate = 0.08;
+        eduTax = amount * 0.004;
+        ruralTax = isLarge ? amount * 0.006 : 0;
+      } else if (houseCount === '3plus') {
+        acqRate = 0.12;
+        eduTax = amount * 0.004;
+        ruralTax = isLarge ? amount * 0.01 : 0;
+      } else {
+        if (amount <= 600_000_000) acqRate = 0.01;
+        else if (amount <= 900_000_000) acqRate = ((amount / 100_000_000) * (2 / 3) - 3) / 100;
+        else acqRate = 0.03;
+        eduTax = amount * (acqRate * 0.1);
+        ruralTax = isLarge ? amount * 0.002 : 0;
+      }
+      acqTax = amount * acqRate;
+    }
+    const taxTotal = acqTax + eduTax + ruralTax;
+
+    const broker = calcBroker(dealType, amount, rent);
+    const vat = vatInclude ? broker.fee * 0.1 : 0;
+    const brokerTotal = broker.fee + vat;
+
+    $('out-grand-total').textContent = fmt(taxTotal + brokerTotal);
+    $('out-rate-badge').textContent =
+      dealType === 'buy' ? `적용 취득세율 ${(acqRate * 100).toFixed(2)}%` : '임대차 (취득세 없음)';
+
+    $('out-tax-total').textContent = fmt(taxTotal);
+    $('out-acq-tax').textContent = fmt(acqTax);
+    $('out-edu-tax').textContent = fmt(eduTax);
+    $('out-rural-tax').textContent = fmt(ruralTax);
+
+    $('out-broker-total').textContent = fmt(brokerTotal);
+    $('out-broker-rate').textContent = `${(broker.rate * 100).toFixed(2)}%${broker.cap ? ` (한도 ${fmt(broker.cap)})` : ''}`;
+    $('out-broker-base').textContent = fmtMan(broker.base);
+    $('out-broker-net').textContent = fmt(broker.fee);
+    $('out-broker-vat').textContent = fmt(vat);
+  }
+
+  ['deal-amount', 'monthly-rent'].forEach((id) => {
+    const el = $(id) as HTMLInputElement;
+    el.addEventListener('input', update);
+    el.addEventListener('blur', () => {
+      const v = parseNum(el.value);
+      el.value = v ? v.toLocaleString('ko-KR') : '0';
+    });
+  });
+  ['deal-type', 'house-count', 'area-size', 'vat-include'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (t: string, a: number) => {
+        ($('deal-type') as HTMLSelectElement).value = t;
+        ($('deal-amount') as HTMLInputElement).value = a.toLocaleString('ko-KR');
+        update();
+      };
+      if (p === 'buy5') setP('buy', 50_000);
+      if (p === 'buy8') setP('buy', 80_000);
+      if (p === 'buy12') setP('buy', 120_000);
+      if (p === 'jeonse4') setP('jeonse', 40_000);
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+.calc-header { margin-bottom: 24px; }
+.calc-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px; }
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn { appearance: none; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 9999px; cursor: pointer; transition: all .15s; }
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+.calc-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03); }
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .input-grid, .result-grid { grid-template-columns: 1fr; } }
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.kor-hint { color: var(--accent); font-weight: 700; }
+.hint { font-size: 11.5px; color: var(--muted); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.unit-box .h-input { padding-right: 46px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.result-highlight { background: var(--bg-elev); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
+.rh-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.rh-diff { font-size: clamp(28px, 4vw, 38px); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tier-badge.ok { background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 9999px; }
+.result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 24px; }
+.result-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.result-card.primary { border-color: var(--accent); }
+.res-main { font-size: 26px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+.res-main.accent { color: var(--accent); }
+.res-rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.res-rows li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+.res-rows li:last-child { border-bottom: none; }
+.res-rows span { color: var(--ink-2); }
+.res-rows strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.faq-list code { background: var(--bg); padding: 2px 6px; border-radius: 4px; font-family: var(--mono); font-size: 12.5px; }
+</style>

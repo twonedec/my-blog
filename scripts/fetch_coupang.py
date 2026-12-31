@@ -41,6 +41,10 @@ MATCHED_GROUPS: list[tuple[str, str, str]] = [
     ("electricity", "전기요금 절약 가전 추천", "저전력 서큘레이터"),
     ("finance", "재테크·금융 인기 도서", "재테크 베스트셀러"),
     ("parttime", "근무·출퇴근 실용템 추천", "스탠리 텀블러"),
+    ("diet", "다이어트·식단 관리 인기템", "닭가슴살 프로틴"),
+    ("shopping", "가성비 대용량 생필품 추천", "코멧 생필품 대용량"),
+    ("car", "자동차 필수 용품 추천", "차량용 무선충전 거치대"),
+    ("moving", "이사·입주 필수템 추천", "입주 청소 용품"),
 ]
 
 TRACKED_ITEMS: list[tuple[str, str, str, str]] = [
