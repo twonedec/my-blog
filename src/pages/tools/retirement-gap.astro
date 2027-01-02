@@ -3,8 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
 import CoupangMatched from '../../components/CoupangMatched.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
+import { LAST_VERIFIED } from '../../data/tools';
 
-const pageTitle = "2026 중위소득 위치 & 노후 부족액·국민연금 계산기";
+const pageTitle = "중위소득 위치 & 노후 부족액·국민연금 계산기";
 const pageDesc = "2026년 1~5인 가구 기준 중위소득 대비 우리 집 위치와, 국민연금·은퇴 목표 생활비의 공백(월 부족액) 및 이를 메우기 위한 필요 은퇴 자산·월 적립금을 계산합니다.";
 ---
 
@@ -17,8 +18,8 @@ const pageDesc = "2026년 1~5인 가구 기준 중위소득 대비 우리 집 �
     </nav>
 
     <header class="calc-header">
-      <div class="calc-badge"><span class="dot"></span> 2026 기준 중위소득 · 국민연금 공백 시뮬레이션</div>
-      <h1 class="calc-title">2026 중위소득 위치 &amp; 노후 부족액·국민연금 계산기</h1>
+      <div class="calc-badge"><span class="dot"></span> 기준 중위소득 · 국민연금 공백 시뮬레이션 · {LAST_VERIFIED} 확인</div>
+      <h1 class="calc-title">중위소득 위치 &amp; 노후 부족액·국민연금 계산기</h1>
       <p class="calc-subtitle">
         평균이 아닌 <strong>2026년 기준 중위소득</strong> 대비 우리 집 위치를 먼저 확인하고,
         <strong>국민연금만으로는 매달 얼마가 부족한지</strong>와 메우기 위한 필요 자산·월 적립금을 계산합니다.

@@ -3,8 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
 import CoupangMatched from '../../components/CoupangMatched.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
+import { LAST_VERIFIED } from '../../data/tools';
 
-const pageTitle = "2026 알바 주휴수당·연장/야간근로수당 계산기";
+const pageTitle = "알바 주휴수당·연장/야간근로수당 계산기";
 const pageDesc = "2026년 최저시급(10,320원) 기준 주휴수당 발생 여부, 5인 이상 사업장 연장·야간 가산수당(1.5배), 예상 주급·월급과 3.3%·4대보험 공제 후 실수령액을 계산합니다.";
 ---
 
@@ -17,8 +18,8 @@ const pageDesc = "2026년 최저시급(10,320원) 기준 주휴수당 발생 여
     </nav>
 
     <header class="calc-header">
-      <div class="calc-badge"><span class="dot"></span> 2026 최저시급 10,320원 · 주휴/가산수당 반영</div>
-      <h1 class="calc-title">2026 알바 주휴수당·연장/야간수당 계산기</h1>
+      <div class="calc-badge"><span class="dot"></span> 최신 최저시급·주휴/가산수당 반영 · {LAST_VERIFIED} 확인</div>
+      <h1 class="calc-title">알바 주휴수당·연장/야간수당 계산기</h1>
       <p class="calc-subtitle">
         시급과 근무시간만 넣으면 <strong>주휴수당 발생 여부</strong>, <strong>연장·야간 가산수당</strong>,
         <strong>예상 주급·월급(4.345주)</strong>과 세금 공제 후 실수령액을 한 번에 계산합니다.

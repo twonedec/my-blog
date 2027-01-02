@@ -3,8 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
 import CoupangMatched from '../../components/CoupangMatched.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
+import { LAST_VERIFIED } from '../../data/tools';
 
-const pageTitle = "2026 육아휴직 & 단축근무 급여 통합 계산기";
+const pageTitle = "육아휴직 & 단축근무 급여 통합 계산기";
 const pageDesc = "2026년 최신 개정 고용보험 기준 일반 육아휴직(월 최대 250만원·사후지급금 폐지 100% 매월 수령), 6+6 부모육아휴직제(배우자 사용기간 연동 최대 450만원), 육아기 단축근무 정부지원금(주 5~25시간 단축 자유 선택) 및 회사 급여 세후 실수령액을 1초 만에 자동 계산합니다.";
 ---
 
@@ -16,13 +17,13 @@ const pageDesc = "2026년 최신 개정 고용보험 기준 일반 육아휴직(
       <span class="sep">/</span>
       <a href="/tools/">계산기</a>
       <span class="sep">/</span>
-      <span class="curr">2026 육아휴직 & 단축근무 계산기</span>
+      <span class="curr">육아휴직 & 단축근무 계산기</span>
     </nav>
 
     <!-- Header -->
     <header class="calc-header">
       <div class="calc-badge">
-        <span class="dot"></span> 2026 고용보험 최신 개정 · 사후지급금 전면 폐지 · 6+6 부모휴직 & 주 5~25시간 단축근무 완벽 반영
+        <span class="dot"></span> 고용보험 최신 개정 · 사후지급금 폐지 · 6+6 부모휴직 & 단축근무 반영 · {LAST_VERIFIED} 확인
       </div>
       <h1 class="calc-title">육아휴직 & 단축근무 급여 계산기</h1>
       <p class="calc-subtitle">

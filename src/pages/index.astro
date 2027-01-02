@@ -3,10 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import CoupangBanner from '../components/CoupangBanner.astro';
-import { CATEGORIES, TOOLS } from '../data/tools';
+import { CATEGORIES, TOOLS, LAST_VERIFIED } from '../data/tools';
 
-const pageTitle = "2026 실용 계산기 모음 · 쿠팡 특가 & 가격 변동기";
-const pageDesc = "2026년 최신 기준 실용 계산기 8종(육아휴직·연차수당·4대보험·성장 백분위·퇴직금/실업급여·전기요금 누진세·대출/DSR·주휴수당)과 매일 갱신되는 쿠팡 골드박스·인기템 가격 변동기.";
+const pageTitle = "실용 계산기 모음 · 쿠팡 특가 & 가격 변동기";
+const pageDesc = "최신 기준 실용 계산기 17종과 매일 갱신되는 쿠팡 골드박스·인기템 가격 변동기를 한곳에 모았습니다.";
 
 let goldboxCount = 0;
 let goldboxUpdated = '';
@@ -35,10 +35,10 @@ try {
 <Layout title={pageTitle} description={pageDesc}>
   <div class="tools-home-wrap">
     <header class="tools-home-header reveal">
-      <p class="tools-meta">2026 UTILITY TOOLS</p>
+      <p class="tools-meta">UTILITY TOOLS · {LAST_VERIFIED} 확인</p>
       <h1>필요한 계산기를 골라<br />바로 써보세요.</h1>
       <p class="tools-subtitle">
-        2026년 최신 기준을 반영한 실용 계산기 {TOOLS.length}종과 매일 자동 갱신되는 쿠팡 특가·가격 변동기를 한곳에 모았습니다.
+        최신 기준을 반영한 실용 계산기 {TOOLS.length}종과 매일 자동 갱신되는 쿠팡 특가·가격 변동기를 한곳에 모았습니다.
       </p>
     </header>
 

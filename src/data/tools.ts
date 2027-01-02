@@ -1,3 +1,5 @@
+export const LAST_VERIFIED = '2027.01';
+
 export type ToolCategory = 'salary' | 'family' | 'finance' | 'life';
 export type CoupangGroup =
   | 'parental'
@@ -37,7 +39,7 @@ export const TOOLS: ToolItem[] = [
     href: '/tools/parental-leave/',
     category: 'family',
     badge: '육아·직장',
-    title: '2026 육아휴직 & 단축근무 급여 계산기',
+    title: '육아휴직 & 단축근무 급여 계산기',
     shortTitle: '육아휴직',
     desc: '2026년 개정 상한액(최대 250만·사후지급금 폐지), 6+6 부모휴직(최대 450만), 육아기 단축근무 실수령액을 자동 계산합니다.',
     coupangGroup: 'parental',
@@ -47,7 +49,7 @@ export const TOOLS: ToolItem[] = [
     href: '/tools/annual-leave/',
     category: 'salary',
     badge: '급여·노무',
-    title: '2026 연차수당 & 미사용 연차 계산기',
+    title: '연차수당 & 미사용 연차 계산기',
     shortTitle: '연차수당',
     desc: '통상임금 기준 1일 통상임금, 시간급, 미사용 연차수당(세전·세후) 및 입사일 기준 발생일수를 자동 계산합니다.',
     coupangGroup: 'work',
@@ -77,7 +79,7 @@ export const TOOLS: ToolItem[] = [
     href: '/tools/severance-unemployment/',
     category: 'salary',
     badge: '급여·노무',
-    title: '2026 퇴직금 & 실업급여 통합 계산기',
+    title: '퇴직금 & 실업급여 통합 계산기',
     shortTitle: '퇴직금·실업급여',
     desc: '입사·퇴사일과 급여, 만 나이, 고용보험 가입기간으로 예상 퇴직금과 구직급여(실업급여) 총액을 한 번에 계산합니다.',
     coupangGroup: 'work',
@@ -107,7 +109,7 @@ export const TOOLS: ToolItem[] = [
     href: '/tools/weekly-holiday-pay/',
     category: 'salary',
     badge: '급여·노무',
-    title: '2026 알바 주휴수당·연장/야간수당 계산기',
+    title: '알바 주휴수당·연장/야간수당 계산기',
     shortTitle: '주휴·야간수당',
     desc: '2026 최저시급(10,320원) 기준 주휴수당 발생 여부, 5인 이상 가산수당, 3.3%·4대보험 공제 후 실수령액을 계산합니다.',
     coupangGroup: 'parttime',
@@ -205,7 +207,7 @@ export const TOOLS: ToolItem[] = [
     href: '/tools/retirement-gap/',
     category: 'finance',
     badge: '노후·중위소득',
-    title: '2026 중위소득 위치 & 노후 부족액·국민연금 계산기',
+    title: '중위소득 위치 & 노후 부족액·국민연금 계산기',
     shortTitle: '노후 부족액',
     desc: '2026년 1~5인 가구 기준 중위소득 대비 내 위치와, 국민연금·은퇴 생활비 공백(월 부족액) 및 필요한 은퇴 자산·월 적립금을 계산합니다.',
     coupangGroup: 'finance',

@@ -3,8 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
 import CoupangMatched from '../../components/CoupangMatched.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
+import { LAST_VERIFIED } from '../../data/tools';
 
-const pageTitle = "2026 퇴직금 & 실업급여 통합 계산기";
+const pageTitle = "퇴직금 & 실업급여 통합 계산기";
 const pageDesc = "입사일·퇴사일, 최근 3개월 급여, 만 나이, 고용보험 가입기간을 입력하면 2026년 기준 예상 퇴직금(세전·간이 세후)과 실업급여(구직급여) 총액을 한 번에 계산합니다.";
 ---
 
@@ -17,8 +18,8 @@ const pageDesc = "입사일·퇴사일, 최근 3개월 급여, 만 나이, 고�
     </nav>
 
     <header class="calc-header">
-      <div class="calc-badge"><span class="dot"></span> 2026 근로기준법 · 고용보험법 기준</div>
-      <h1 class="calc-title">2026 퇴직금 &amp; 실업급여 통합 계산기</h1>
+      <div class="calc-badge"><span class="dot"></span> 근로기준법 · 고용보험법 기준 · {LAST_VERIFIED} 확인</div>
+      <h1 class="calc-title">퇴직금 &amp; 실업급여 통합 계산기</h1>
       <p class="calc-subtitle">
         퇴사 전 가장 궁금한 <strong>예상 퇴직금</strong>과 비자발적 퇴사 시 받을 수 있는
         <strong>실업급여(구직급여) 월 수령액·총액</strong>을 한 화면에서 바로 비교해 보세요.

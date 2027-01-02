@@ -3,8 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
 import CoupangMatched from '../../components/CoupangMatched.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
+import { LAST_VERIFIED } from '../../data/tools';
 
-const pageTitle = "2026 연차수당 & 미사용 연차 계산기";
+const pageTitle = "연차수당 & 미사용 연차 계산기";
 const pageDesc = "2026년 최신 근로기준법 기준 통상임금 기반 1일 통상임금, 시간당 통상임금, 미사용 연차수당(세전·세후)을 1초 만에 자동 계산합니다. 입사일 기준 연차 발생일수 계산기 및 근로기준법 가이드 수록.";
 ---
 
@@ -16,13 +17,13 @@ const pageDesc = "2026년 최신 근로기준법 기준 통상임금 기반 1일
       <span class="sep">/</span>
       <a href="/tools/">계산기</a>
       <span class="sep">/</span>
-      <span class="curr">2026 연차수당 & 미사용 연차 계산기</span>
+      <span class="curr">연차수당 & 미사용 연차 계산기</span>
     </nav>
 
     <!-- Header -->
     <header class="calc-header">
       <div class="calc-badge">
-        <span class="dot"></span> 2026 근로기준법 기준 · 통상임금 100% 산정 공식 적용
+        <span class="dot"></span> 근로기준법 통상임금 기준 · {LAST_VERIFIED} 확인
       </div>
       <h1 class="calc-title">연차수당 & 미사용 연차 계산기</h1>
       <p class="calc-subtitle">

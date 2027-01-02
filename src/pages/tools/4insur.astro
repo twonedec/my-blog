@@ -2,8 +2,9 @@
 import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
 import CoupangMatched from '../../components/CoupangMatched.astro';
+import { LAST_VERIFIED } from '../../data/tools';
 
-const pageTitle = "2026 4대보험 & 월급 실수령액 계산기";
+const pageTitle = "4대보험 & 월급 실수령액 계산기";
 const pageDesc = "2026년 최신 인상 요율(국민연금 9.5%, 건강보험 7.19%)과 비과세 식대 20만 원, 부양가족 공제, 육아휴직 복직자 감면까지 한눈에 계산하는 간편 실수령액 계산기";
 ---
 
@@ -15,13 +16,13 @@ const pageDesc = "2026년 최신 인상 요율(국민연금 9.5%, 건강보험 7
       <span class="sep">/</span>
       <a href="/tools/">계산기</a>
       <span class="sep">/</span>
-      <span class="curr">2026 4대보험 & 실수령액 계산기</span>
+      <span class="curr">4대보험 & 실수령액 계산기</span>
     </nav>
 
     <!-- Header -->
     <header class="calc-header">
       <div class="calc-badge">
-        <span class="dot"></span> 2026 최신 요율 개정 반영 (국민연금 9.5% · 건보 7.19%)
+        <span class="dot"></span> 4대보험 최신 요율 반영 (국민연금 9.5% · 건보 7.19%) · {LAST_VERIFIED} 확인
       </div>
       <h1 class="calc-title">4대보험 & 월급 실수령액 계산기</h1>
       <p class="calc-subtitle">

@@ -1,10 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CoupangBanner from '../../components/CoupangBanner.astro';
-import { CATEGORIES, TOOLS } from '../../data/tools';
+import { CATEGORIES, TOOLS, LAST_VERIFIED } from '../../data/tools';
 
 const pageTitle = "계산기 모음";
-const pageDesc = "2026년 최신 기준 실용 계산기 8종 모음. 육아휴직, 연차수당, 4대보험, 성장 백분위, 퇴직금·실업급여, 전기요금 누진세, 대출·DSR, 주휴·야간수당 계산기.";
+const pageDesc = "최신 기준 실용 계산기 17종 모음. 육아휴직, 연차수당, 4대보험, 성장 백분위, 퇴직금·실업급여, 전기요금 누진세, 대출·DSR, 주휴·야간수당, 노후 부족액 계산기.";
 ---
 
 <Layout title={pageTitle} description={pageDesc}>
@@ -16,8 +16,8 @@ const pageDesc = "2026년 최신 기준 실용 계산기 8종 모음. 육아휴�
     </nav>
 
     <header class="tools-header">
-      <h1 class="tools-title">2026 실용 계산기 모음</h1>
-      <p class="tools-subtitle">카테고리를 골라 필요한 계산기를 바로 사용해 보세요. (총 {TOOLS.length}종)</p>
+      <h1 class="tools-title">실용 계산기 모음</h1>
+      <p class="tools-subtitle">카테고리를 골라 필요한 계산기를 바로 사용해 보세요. ({LAST_VERIFIED} 기준 확인 · 총 {TOOLS.length}종)</p>
     </header>
 
     <div class="cat-tabs" role="tablist" aria-label="계산기 카테고리">
