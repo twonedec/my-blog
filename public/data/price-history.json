@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2027-01-01 12:33 KST",
+  "updatedAt": "2027-01-02 12:06 KST",
   "items": [
     {
       "key": "huggies-diaper",
       "category": "육아",
       "label": "하기스 네이처메이드 기저귀",
       "keyword": "하기스 네이처메이드 기저귀",
-      "productId": 8475845799,
-      "productName": "하기스 2025 네이처메이드 밴드형 기저귀 남여공용",
-      "productImage": "https://ads-partners.coupang.com/image1/XnI4HtdROmTb0qjzXicXjYPSsgeJ4jAc_iUUofn5gEpUS_ZO7C3_C6vyrfQMX1PuLDsCFttPt8HVFihjN9bSaADCpHEfEQPbReImFRWh3pRFQpubevYYPmIdnRONoZzKneoYp_g7wTFNApRja5JcMI5mahA2dzFac3mJAwXxyqnvjXIpKgL3MOdhHMl5_cfGMn6cbQux0lXN3eacExSvXCrmByueiR4xsZbC-BDaAKWFf3zO6s7lZgtSW4idP_Cqrz_xf6ZZEmdGLw4yE8fg1EI-ws4avqqsmwK9TyN6PWnjigYdLl4uhUBRQUugvXe2s6Wyf-PW2xQ_wRLp_FP9YjtnUIHBmqLqv5t6Es65OtFNe9yC3QGRSlakLR2V_BgpX74ZPyTJ227N_wVVW4J43ylzUrlRIWrYwVZ1viXpVIU9SRYpj5bU8xxG6v7mJcHPnCrGBNRZl1EmhQ_3uHX5muOtZBfz0dut-0qwxCDFdqGSCopqyFCHBdOib0v9EGf0xngLkkxmN_uv3ZKFgt28-JwkG9kFpQ==",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=8475845799&itemId=29334906342&vendorItemId=96248584691&traceid=V0-153-f813830b3d065ac1&requestid=20270101123344994321717366&token=31850C%7CGM&pt=0&slot=1",
-      "isRocket": true,
-      "isFreeShipping": false,
-      "currentPrice": 36300,
+      "productId": 8027099059,
+      "productName": "하기스 네이처메이드 밤부 밴드형 기저귀 신생아용",
+      "productImage": "https://ads-partners.coupang.com/image1/qPsKPAB4nMo-2JhmqNRg2AqlHIYMGad2PsvpZGpO2wUKIlUBF2GUfmpAZkQ4rfHJ6Yx3B3TFus2DdhbTx0z0xAfOHF7_wMAlkoQ7IfnQey-SAvaXZaXQ945yIhHsaL8ZNMFdSKfoMtkjB13k8Y5bBJ6gmMm0y6Ag6iLmsBIHEqDStUy6wRrtWkWwNiYJjSOj-aK3GhYMIUjmc4iWtRPp2F7CfIz0n22CYyuLinAAXOzaNNuuRhH8VEyw1PH9uPGTuSZGP5ufJ_AE5eRmGHnqd9lKfBr5OTiqD4R-csdOgQLZUdOo4gtrYSyjDYL_1KZW29zrGSJE4dN9U96A5dYPa6lSA6SwKYAQFus6EQlHLiCuQxOB2bpmWJmCtAfqu9-VowMlIi-UKmkipYW3ideSkMCTHhg5sOdy0OGkcB-TWN3xmssw8BLwGF1PiQGi1yyGqTv3qovj-23nlumHH3dt9PUAHRJ0uPFViK8xr-TBkEfytTHUYNwsO8j3vQxHWiEryIru03k-oJCcyX5SLDClTveR33iVR4uu3nF16d3T5ZCqSLJ4owk=",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=8027099059&itemId=20198232983&vendorItemId=96519595294&traceid=V0-153-2450ad275e419c07&requestid=20270102120715532247619411&token=31850C%7CGM&pt=0&slot=1",
+      "isRocket": false,
+      "isFreeShipping": true,
+      "currentPrice": 19850,
       "minPrice": 19190,
       "maxPrice": 36300,
-      "avgPrice": 27745,
-      "diffPct": 30.8,
+      "avgPrice": 25113,
+      "diffPct": -21.0,
       "history": [
         {
           "date": "2026-12-31",
@@ -25,6 +25,10 @@
         {
           "date": "2027-01-01",
           "price": 36300
+        },
+        {
+          "date": "2027-01-02",
+          "price": 19850
         }
       ]
     },
@@ -35,15 +39,15 @@
       "keyword": "베베숲 물티슈",
       "productId": 7455919074,
       "productName": "베베숲 오리진 유아물티슈 캡형",
-      "productImage": "https://ads-partners.coupang.com/image1/V8vCIxm8AWs_xVXaVytMI6XpipYrdHOqnMWQYa6IfgPuW3wDkgthnKXDZZVoZCe7T6rJNitXq8qMm2EqAhA_G7t5nw-R9wXHa2SteYzmqiZSBOp0Ie9srnhKGMs7skiLMEeLRqwrVrTLCsHFrZEPBAK3ptPCN_wW9E-GLY8iSnecHjI-KSytlENAYuIPcSL7W5kX-6DsKTck5TvRduHvVpEUi2-cHpfsQV7z4VpV29F_iG8ojDBhGRlPHQTqn3uH4E31GiplySxgAv-IAioONTSGIT5rodndkY6r9xXevCuDU10r781uPryCBz4Rg8tjdBpGPmc21LnELin0mCSl4N_5WEeRcSDdq2Q1ka2ghCTSKD-roGYVvnsozsGAPp2l9ejbp_Bg-WmGhl8RXIdQmhPzFr8awYKhJoYbBwTiDUAXUtPjVxO7T2lxdeBlfAOoOJ_gA8kZtMCTzKYXflk7Z0goZXlKW54uVCGcNeMWWLA9syGuDbTMohLmeVvV2Cr1W1_gzGZ0H1F4cs3a6NiQ-RiLtRZE9S3_6H1XZNFVBzj_mNCWg0gMy9VofD0ARWjYUrVb",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7455919074&itemId=24108242235&vendorItemId=85984112985&traceid=V0-153-31420e7ffc684935&requestid=20270101123346908225908739&token=31850C%7CCMG&pt=0&slot=1",
+      "productImage": "https://ads-partners.coupang.com/image1/rEoDAdBjdDhV4Qf7rE2LshUP0ekmBERZlCjhbbo2mTA7V-MDJf9GzHK0eVUFbhcTw0vz7lgzQCnrbPBccs7YMcpVTjfLynWo0e38VQC90zknBOwuyYZ3_n1sWYJUazYpYpAgS8JF8W161KzIpkhDFy3plbIhw5_L6b7jpxn4kDjUg5qFUcf7fOWAf4JgHDo5xiJBsJB3yJacWk4o06Wms-hDGKUasouqC3GMO-lul5cRdoXGlzeSM3C8ozaYXFQznwnqC5eLsHYZCtSGcXTDHQhiofOx021CjtZ7Tpld3lG1KdO3t9YVYNqePbxKXVv0IS_3XwGKTl801c67MOtp8ADcZUD-xkQvZvE1vqzsCRYQWfumbV2BKnIRf5RjNxx5l2URk_sGAUK4rGAgVKln_95a7eyYQ2q7MRiGU6V06iANCXfczx4IMXp0MqwHaLrC1FLZ5lZo0An8rjbqfWcOQljgYIx5D74PPjbiUDPCiA9GRqcURDUqgf4nPtHNOdBam-RKGUHUqYSj6BZjHruoRykoKxTawTt4Pd4fVGHG3zOvcKZ6ZQaut-n4ShvySYk0zoCz",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7455919074&itemId=24108242235&vendorItemId=85984112985&traceid=V0-153-31420e7ffc684935&requestid=20270102120717018010347081&token=31850C%7CCMG&pt=0&slot=1",
       "isRocket": true,
       "isFreeShipping": false,
       "currentPrice": 13400,
       "minPrice": 13400,
       "maxPrice": 30340,
-      "avgPrice": 21870,
-      "diffPct": -38.7,
+      "avgPrice": 19047,
+      "diffPct": -29.6,
       "history": [
         {
           "date": "2026-12-31",
@@ -51,6 +55,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 13400
+        },
+        {
+          "date": "2027-01-02",
           "price": 13400
         }
       ]
@@ -60,17 +68,17 @@
       "category": "생필품",
       "label": "제주 삼다수 2L",
       "keyword": "삼다수 2L 12병",
-      "productId": 9873823312,
-      "productName": "제주 삼다수(유라벨/무라벨 랜덤출고), 500ml, 60개, 80개, 500ml",
-      "productImage": "https://ads-partners.coupang.com/image1/ZqDYt7x6f8_wN0qCZlY7D1RreaV94Shqwua6e5ZB8AGnWsoYlPHjyV2VhnuPhpVUdTmW6o0VYewfN7yX93oJ0fvgvt_vedcujQjSog1X7cugGqiHGrA0Z8Ic1SSfn9dZ_my6X_5nPBkbiaMTtEvLSrYX1qVHXIwF-rh5rRrsM1lA2p5B9wr20rDy_0K16ekZVBl0ZBpGXk3v26kYAWzmpSil0_-36dzV1opfcwVAdcfmSVSpaztM8xyepcn7SuHIM7dXzuZ3nN3wrcJ0yaonREGM7s8vulPY4DOUqiFRMUR75AInbMfbg00j6F06gwzO5vHqTnHw-cfCoif-LYB08VRYs2ItySOqUaKRaoGCLW9WOprBNeC9azHx3i8FzVdsIi6ohSy9Z1t32eNskKaY4Tgt2rTZYAJdrN3FMFPr2fXzhw36nQOH1PqTyfbRXO9HkXQNnMkYKPHQWR3WXVo014EV-q7aIPnSR6SYPiFFr2FNfPeAHIYZ4C3g1aTRi3ZVdokY2Sltfb4EgEwb4M-oAPq69ovBrZddZmKrPmPBDg==",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=9873823312&itemId=29604688253&vendorItemId=96522202270&traceid=V0-153-4190fed003fa380a&clickBeacon=27eb2fd0-0594-11f2-87d9-6cebc269cc78%7E3&requestid=20270101123348403153228941&token=31850C%7CCMG&pt=1&slot=1",
-      "isRocket": false,
-      "isFreeShipping": true,
-      "currentPrice": 47700,
+      "productId": 7335484362,
+      "productName": "유니온천년알카리수, 2L, 6개",
+      "productImage": "https://ads-partners.coupang.com/image1/ao981ITuHg9WvrNPanFmzw1kxtneo6_7V3sbu_VyNQIZcuq1UPvA0nwoKQHkRFQdwQfzdeM4rRs31dr__jByHP4M0lKcPwaIH9LGCq2EHFXXKDyP4WsDH25qu--uAt_sovIHMm8PVkJ_3j_UwoszNbPucsP4Y_oLNWfN6Mn8mQBTdHqwk8geYFltdZIpEOZAe17A7jm5pnetO5diU2OvUMrbqM0oFd_g21u3bcQx4wXMnOYBsfFfUwPWn8503gr2tSM3VuIxxtbkYfr0nSSZgJ1SY8wKNWjPYB1e9B2N5RcuGeyggUhetjC9BaHCpch2xpuOk7Wo4mU825DgS37TuXo3wrWAASqSSevzBf96HIQ0nr3FYIvlSnX3sj6z-MWWJCOxJvBf6ViyAlsBpDoTy5y7IXPvGMDvbqDpZSJO24i7D7ZUDBR7zza24QQNJKGoOLZraYEcyBcQNcoGJnyr9u_FgI_qZCdoB1CNoaNqg4QcaaNIjPv3S8nLMmemBkiBRJvnLoHtoZn6UtIl1hviLnk=",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7335484362&itemId=18842044348&vendorItemId=83919189836&traceid=V0-153-267166c0c0786d07&clickBeacon=9ed87ab0-0659-11f2-9e71-9090a3e383df%7E3&requestid=20270102120718786009231863&token=31850C%7CCMG&pt=1&slot=1",
+      "isRocket": true,
+      "isFreeShipping": false,
+      "currentPrice": 9200,
       "minPrice": 8630,
       "maxPrice": 47700,
-      "avgPrice": 28165,
-      "diffPct": 69.4,
+      "avgPrice": 21843,
+      "diffPct": -57.9,
       "history": [
         {
           "date": "2026-12-31",
@@ -79,6 +87,10 @@
         {
           "date": "2027-01-01",
           "price": 47700
+        },
+        {
+          "date": "2027-01-02",
+          "price": 9200
         }
       ]
     },
@@ -88,16 +100,16 @@
       "label": "농심 신라면 멀티팩",
       "keyword": "신라면 20개",
       "productId": 7958974,
-      "productName": "농심 신라면 속이 든든한",
-      "productImage": "https://ads-partners.coupang.com/image1/AM4x-njYhLvMwL4vAI4Z3qywNYYpANG_52cE02uQLPrmAEgaTj1Br1S8Gc65LiP-BRFUzcIwvHDSF8cQewhklZgYoTQHVIeFtk8Dn8btifcOfjRT_6GHV70P3znVU4LAj3fLVsLOqQmZzFIosalHQ1DD6yA_71MVb0R15P5xxgd0lCGHR5HH-wiv-XfGBDX9M-gk07Vfkg58sZmb_qVHzGpFG4YdKC7qqVTc_8k17MopbrFnJGc4OoN96ntFFaUDvMNbC-nvkJBVRV_Wy6tnhR2ZLSGlvekgVUycQJzhQhmo0qJs9EbpO0isOVFDovDqIfj4zJr35iQh99NSiMfr-UYXVI3XafnsZsqvHwf3yQDye4-u3RGZlcq3DXmm-l6p9L11obM6XYmUZ2q5ZAL2CEkvuvBG5e_V6VthZZEaVzw3TEbZVXTXbQy3vRz4-ZQ1p5Gbu3zE1SkQVeaE0YiewXjLS_iPTBWTL9iDrh-V6bBV9LMBmi3p39PCpNWdoXBFX09uVxIY2Qz5AebGJw5Uf-PLCJwHLh8nZsU0ChVaSzsS-62XLjzLcVJYONvMscV6fP-09KSKQk6b27EBgSEodLOC_DEPF6sWEryVsLqWOelBXkQ=",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7958974&itemId=28255143099&vendorItemId=96515675164&traceid=V0-153-2d25f09476b2dcfc&requestid=20270101123349954321718652&token=31850C%7CCMG&pt=0&slot=1",
-      "isRocket": false,
-      "isFreeShipping": true,
-      "currentPrice": 17940,
-      "minPrice": 17940,
+      "productName": "신라면 120g",
+      "productImage": "https://ads-partners.coupang.com/image1/xLO5evCTCedqOzkZxJ7g__J3hQIzaSIfacOZcBED44oX4e9e-7ayuicqnzxkafLpVYXDTUkFGVP1vPKYY2rfCx30uZwngmE5g37lI1UOTdghgFynaYyppifMPr_-YG_nEmz-8sVnA0fsfDzNv0ZXJkusWV6illSAqAVyjtwQ8LDE5SA3N_uNrdQstWr7L5OYnzYmchRw5hjKw7TpH0hAatKLR3R7U3OxdwwcYDCQB1slDs_-AurseL6EWZMTVjl6lKwL0sWxOyQBNK2rCau6idjtk2NWT4YFZw0X2QkiYl59JcCXKVlTj1932wqb75pK5Ep2oZjTH-IO10UpN3hSVoWDWD_Wv_MVOJMb-02b1sdPSK9LmhP68gbPeWApCUDbbGtSqp6D4o0u016IEFdTLBgrWLhQfSUZPKjQJuyRXAAFlnmEg0SXRgwMneGfU64Yls6ABJHonEMVsptHrpp1FmTwsHNqlfz9s0hepexoXZieuMBU1ndF_oCwpeSsqjbmBLZaN0ex3XL1h07FUb8xTQf9AmdNeg==",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7958974&itemId=20493837289&vendorItemId=3000928197&traceid=V0-153-2d25f09476b2dcfc&requestid=20270102120720769298507850&token=31850C%7CCMG&pt=0&slot=1",
+      "isRocket": true,
+      "isFreeShipping": false,
+      "currentPrice": 14940,
+      "minPrice": 14940,
       "maxPrice": 24600,
-      "avgPrice": 21270,
-      "diffPct": -15.7,
+      "avgPrice": 19160,
+      "diffPct": -22.0,
       "history": [
         {
           "date": "2026-12-31",
@@ -106,6 +118,10 @@
         {
           "date": "2027-01-01",
           "price": 17940
+        },
+        {
+          "date": "2027-01-02",
+          "price": 14940
         }
       ]
     },
@@ -116,8 +132,8 @@
       "keyword": "코멧 화장지 30롤",
       "productId": 9428251682,
       "productName": "브릭홈 프리미엄 3겹 무표백 대나무 화장지, 1개, 30롤, 27m",
-      "productImage": "https://ads-partners.coupang.com/image1/LVzLyEX8gLfzExwvLYtjnVQxXxLGf8c7za6GErJ9bD0XHrbXu1fGtdgthGSe4PyS35G7llCcHNu6jJ4-dVKndJEycemGGycivlZ71tpWLOnedAZQ4ezkV-6UdBd7Hagn7xQcJkUiGdRPex8cDEB7ho6WdO-ElyZZMnWsNsAMP5BmM4uTJKpgZ8DbHMwtTzElXG-0JXa-rzd3qtgGN15pF3SlEvdslG-epDphxekzFZPDGw76qsZ0JXT7yQ8gNYmGOgqiOTb0YRSKtk7Sa5UP7Huw6422Em_GaNCVyf76P3o8-gsl7J3n6EDPNG25-qJQU53ZUxfBuoKOlEycy41jrA4lq9FkX-smqngxDxBuDA9y8UxJwM4JNPF83l8X2ioqpZwTNSETtKRDP0nKbpNoa_-QO6DAc0LMnUoycsGZraQaF_9Fn6iDVvlOOeYDcwWLkZ2k_33pzQa0tayMrEtw1E176acMJeekp_Q8bXVBPV5tmWgiT5s2appwEt_456ofZUgTs0m6HsPCO5wp2yBAfg==",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=9428251682&itemId=28029195099&vendorItemId=96116513923&traceid=V0-153-005f439a927de706&clickBeacon=29c483b0-0594-11f2-bc0b-67ea63d8b19a%7E3&requestid=20270101123351517170749332&token=31850C%7CCMG&pt=1&slot=1",
+      "productImage": "https://ads-partners.coupang.com/image1/R0eZyCEX7kzRhJeJR1MXOEArwYQqgy_zmmmaDXbkCEKGADAHqWXecMeBdhJCXICqV_ZTq1bxeAi4Tw9aDbVnMYmC56NAaH9Qv7g65O3-u5J_-aw3SpCz5HlJJ4ulzE7tWQ2DlDIpvz2AnprcGZ4UYo5q8M5tYuaTkwn4jmMqyhxou7A4BXZxngK22qo-xuFckEKyQlwLxFtksuPFr5iXI6hIxQqf0zz1Ctl_J5P047vB8TmfKyX2XD8l_7m_S47Y3mItpkhSP2yB5gilvp2D_WzhCIj3KvFt69I6NhonFFnSFbe25D7NigSsZnXX7YDEuYXHQCoxi3Km_vVS8qeeLulGIBCoYe2PQq7nAK2bEjrFM5eoDfY2Ke8h56OfJ1DkqX2y2EKswu0Gz1mE-bxui5pBhmJisSVI839vXQcyM6KrdFi-6JQ-2Jh8V3IILegVjyTT5nk_91ywLAXXYDt_f8jXKy4hdCDVkhPY6r6COFxHwyZEa5NA346yWff_DHRcqTwW8ywP1WA15w4jb8OMyts=",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=9428251682&itemId=28029195099&vendorItemId=96116513923&traceid=V0-153-005f439a927de706&clickBeacon=a0fa9760-0659-11f2-b29f-8fcf4384545d%7E3&requestid=20270102120722356013301467&token=31850C%7CCMG&pt=1&slot=1",
       "isRocket": true,
       "isFreeShipping": false,
       "currentPrice": 14400,
@@ -133,6 +149,10 @@
         {
           "date": "2027-01-01",
           "price": 14400
+        },
+        {
+          "date": "2027-01-02",
+          "price": 14400
         }
       ]
     },
@@ -143,15 +163,15 @@
       "keyword": "로지텍 MX Master 3S",
       "productId": 9487110761,
       "productName": "로지텍코리아 M331 + 마우스패드 사무용 업무용 무소음 무선 마우스, 그레이, M331+패드",
-      "productImage": "https://ads-partners.coupang.com/image1/7HL88CD68Pm7X8D07Mf5v9puRtBJ97dmw3z-3tgBzqPGpwcJqVOEvcBjiMEwzFIEkafcmrGxnTHITPaIUqTVH6iBVaEqxxVSM6jXyW0PAtQzbE_pxluVnoZZeWu3GwnxPQWj8vDEGUhKwWDMMLtaE-Tp045bwCI3RUuUEHccA4grB_EGDs3udox_gFrXzVNZvXEdNzR-D7S6usy7_Q6mre9DjVbhtbNePJ2S6tW4oON_Irb5ESR1c5XvqhI353dFd28mNnVHhXMKJXIeiRCbIlds6FauWC0AQp7tVe_8i8_KyazZ-x9WBZYCSMNqFDCFTaF_4yTFvWVHqIntGneCkydFoUx4fqlw1_l9-nNiSycQAaVcvaby-pfNHkF_RHNbk1c8zxzmAKgIYDE_OZN444RRh55tv02zEkeplQ0p4x1AK_LX26BzJCS0ZWiAEWq_7laJAP5D8HnT4yB-JwBnLvZWpt3gNkUaqPwk5RWRth0KD4qUfyWZQ5ad7IwF8xO38LJ-O5HbKXDEfVTSBY93qH0jIO3g7HU8Yq7qLEfH6QhnXZE-MVYqqV_EJrt13sLZVHTlhexFD_E-g4HpOn3bLcg=",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=9487110761&itemId=28251694509&vendorItemId=95205076110&traceid=V0-153-027daa0223601edd&clickBeacon=2ac79bd0-0594-11f2-bb6a-6a0e150d8ca3%7E3&requestid=20270101123353226228328884&token=31850C%7CCMG&pt=1&slot=1",
+      "productImage": "https://ads-partners.coupang.com/image1/U6GwP7CwZO5vue6AUyFDq2fvYN-qouD56K5IFaKYubziM0UV0nrU5f8q70XPttIaDXm7TP6wAvLUTsmo4V7QoVIRxFHL3PC_KIx5ZB8hpJIxvBlQvY4OYPZHqlcySqebE3yV_aa16R0ch8L9BstA32oGTHZcTC-5ETBp0KXmJBq87yMoxuQad_Ki2f0Juowe4OBogG5BFJak9Y65DzykAa9npCjsytTDsx1cTdGJel_qWk_63RuBS8k4Wm5UC7ds2PcdMNnsg9IRcP788fnLcPd3wIAzCss0shx-5M6cOJeiNmlULrZw26DdFiVhdLRYGHwSN6NC8KghaQhwYA5xGYw4befQCR17nNGX0epxeyc69X2oJsi_2EP2wqgeTld-7wKj3-PbMoxCx8pGKvWNVmq8y9zA4dmugTLuj1koJ_4EZtBV_qsLxk5lCUPMJNJML9pLqiEzKws4fI1HTcKTYPiWQ39MjwniQZvAgIii7D-2sA0gb2vJHnF-XBTBshhRaPXMY9m8MofBbVRoN7hFSGCYqS3dMad5tmS4N6i5CtnEIVhx5-ppvyKxiCpQRiTg4qLsk9MqxXUhuiM9odvb3f98",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=9487110761&itemId=28251694509&vendorItemId=95205076110&traceid=V0-153-027daa0223601edd&clickBeacon=a1dfee50-0659-11f2-b451-5fe788490734%7E3&requestid=20270102120723902010349329&token=31850C%7CCMG&pt=1&slot=1",
       "isRocket": false,
       "isFreeShipping": false,
       "currentPrice": 27000,
       "minPrice": 27000,
       "maxPrice": 32640,
-      "avgPrice": 29820,
-      "diffPct": -9.5,
+      "avgPrice": 28880,
+      "diffPct": -6.5,
       "history": [
         {
           "date": "2026-12-31",
@@ -159,6 +179,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 27000
+        },
+        {
+          "date": "2027-01-02",
           "price": 27000
         }
       ]
@@ -170,8 +194,8 @@
       "keyword": "애플 에어팟 4세대",
       "productId": 9871545523,
       "productName": "리퍼비시 Apple AirPods 4",
-      "productImage": "https://ads-partners.coupang.com/image1/9C89L5txoYLzz7p_9D4_dfacPe7PlRvmJpJgu5EdLELAEAi4nVtU2T-lOEpB_sMGIKdhYp2u1b-hvRtN8949PcMiiXTR8W8YuMnYqgDnLtvCoFpbRbn2tIRWsETfYdovyIDfJc47on_hK-ObvKfwv4Rls-qwaOgm3RgmZOY0aYRlg5t2e6Ki5MGR5Pwk76tFO0I9fTWzWBF5h2U7xmNW6NME-4Kptw00eoUnilpImrJs8nzYpLWSHCsKAMyANot6J1ozfFtcXVvZZh3Y15GMzZ3KRdpcwTVlSSF25dEtBukw5afjQUb0dKzMGm7kezIicJuyr5Fn-Wi0nggAa6eLmvjLiqtEbWS2IpvPEFbkRH0sOgp-fP5zzJbe-_spebNeKy_WH6iQvp-wcXpYFcad2Emt2AaPvS7iJ5D9p3_DEmIksigEBYl7vTtMhgVQR47_jXwF3zegUVq5kP6lo7ECrvFXnovkmQs97r1Bj_s4QlmH3ryGJEg0G85Cl4zGDqNs1SIE6x6icqozEdwOORaB5s9muN3UNr5Y8k5-GOxtfKaLsgswH6T5Vp9jwA==",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=9871545523&itemId=29572040236&vendorItemId=96476665850&traceid=V0-153-5f2d8e3bbc6ad5dc&requestid=20270101123354757121312258&token=31850C%7CCMG&pt=0&slot=1",
+      "productImage": "https://ads-partners.coupang.com/image1/D6SeDurEwMW0Zru5D4QB1a1xWb5QexD46s3b0brcpGk0wubJ3BWLZI-6Q98FdsbCGqWip23LGmAQggEhExi-cZANksxaYIUOhj4PF2Ocr6fsMhuaGlhp4BZ14yKjxHvCqEOw1teyGvbiweoT6vk1PrzhRFaL3qdyIaU7bUcSTisT4aox1ayCAUjHcQfAqyRR6-fgsHVyOcGrWKiU-lhSUNN4QlVWIELUyZbb3qZt0ySDJeN_GWlRHDtids-pV1izsG--ZRfmJeZl4JFBMYiLgYPK11I1LjQlhbyi0e51TUqvKPzETkqaJOLTgHGkofQJaDiIkNyoaM8r4B6gsYOMprMTyGwf2hWm2pKYXOrnzBHqAWqNVyp6EwJ-tGlXwUKZHGe0xiN84AJkxaR8NLSH1BAshtf1B6wiKj29S7K-zBuC4pFicTyjs4jpBXrdarv15mxqZq8wPZpPmU5C1cpELDZ7BJKfVGXzS3VLE9UDzBcx3kPpZugk-lykKr1_q_ojZl5tJM7jIK9n36tD9Qj5r_GsK88XZtmmsDGVJA1tnt-ER_A5R_3qU-EGG8U=",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=9871545523&itemId=29572040236&vendorItemId=96476665850&traceid=V0-153-5f2d8e3bbc6ad5dc&requestid=20270102120725666035771409&token=31850C%7CCMG&pt=0&slot=1",
       "isRocket": false,
       "isFreeShipping": true,
       "currentPrice": 207500,
@@ -187,6 +211,10 @@
         {
           "date": "2027-01-01",
           "price": 207500
+        },
+        {
+          "date": "2027-01-02",
+          "price": 207500
         }
       ]
     },
@@ -197,8 +225,8 @@
       "keyword": "쿠쿠 6인용 전기밥솥",
       "productId": 7678316641,
       "productName": "쿠쿠 전기밥솥 6인용",
-      "productImage": "https://ads-partners.coupang.com/image1/nZDwY0_aL3lONO9-nXNpmwWK1p6aLxpGCOOdow5yEUsiRaCZs2VOhu4sKhvbPSjWaxO-LHCRtyNtqT_EapmdQWdsZ3e9YpI37J_YdIbd0MpGUbVk0TMLDxQxwwwwhfWQ3iRJBZGk1IKUeOyIH-HcFgv7M3V5wkRIJ1Oxr8v4FaF5DwetdnezMWOr_LXZNFXW-7rWGceiffB2MssgqfVLOCJoTmPkzp6ug6HyWG7ZaQJ_XgtfBp6PbkUue1KhEltoulcEy9i54NQrsvXq_bz5Qf4V-htnrQAzGbwBYEbNfegRX3wdSfne0It1BizfKWMAZUK1QjUBoT5KMxvH6YGnDw8un7epXv7BySvR0YIB21O4njG23yaNiYyfq-HM6hSsuDZuqph5sgn7pvwBIbVIz2wP_xdTW0eJSzXQsAp47srLbXeJ4bblgXlf3IFkJrbGL1CeiArhILpt2uTtLbCAJvZVerRzxUZgLFq4w5c-ZtgwfbCjND-eX-biqxnDn2X005tdjg_3kw-MHlSNSaUvebvcsX_C5KDWKrdQFMN0nR_eYXDeOQ0VWpDtBQ==",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7678316641&itemId=20502136745&vendorItemId=91268847159&traceid=V0-153-f88ffe6ef54e2ec6&requestid=20270101123356252024448854&token=31850C%7CCMG&pt=0&slot=1",
+      "productImage": "https://ads-partners.coupang.com/image1/nNf6MkIELNHk8xOrnCHRK47WB_1JoHBZRd2eo9ZZFMb3ztJexRoeXLxo6Sv-5FUbNq_Ak9-bl-X9DykFEyKE6Y3zt874qjMnOjcg3iEooMX_gT3WaGxShjkpH3XToUNnwymljvggzINzWamdLgUJLMMj4OmkD1YmnjcBxMBYKP0yLcFBXhoMAVqiN_9zqEjds-f6PBD8RHzlTrPWPoap9I1zLuiu7uBmZywH3irPSfZ1d64N5HbWS16QIBrstbCx7ug_R9x3HiIZC3eW3J-3Y5qrVnUIqwg8KxulNxzyfO-I0OHOLhALFWbk2b3VoEm0tnWhoqjCimxjBsOmqKOs8LpfGxzj6G7y3AYipFXqerV8G113nBe_bWnZ0_7CyUSSLpdxNoHohwWyZn0MLyXQMxYmDck_I674Y-3VHmmqEjux5-dLpGB67tIhqS2J08SnE4JzLfTv6sa79T1dK3YTb3G41EOO9lmB5jmPh2Rm4k8zMzk5gJcc9xW531hNidbBpgVpqS9pxNwglr-zTHSriP5t4FHEax-EsaqNfqq1q14fLetM6Fdj3iZp",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7678316641&itemId=20502136745&vendorItemId=91268847159&traceid=V0-153-f88ffe6ef54e2ec6&requestid=20270102120727311010340365&token=31850C%7CCMG&pt=0&slot=1",
       "isRocket": true,
       "isFreeShipping": false,
       "currentPrice": 76000,
@@ -214,6 +242,10 @@
         {
           "date": "2027-01-01",
           "price": 76000
+        },
+        {
+          "date": "2027-01-02",
+          "price": 76000
         }
       ]
     },
@@ -224,8 +256,8 @@
       "keyword": "샤오미 공기청정기",
       "productId": 7496025056,
       "productName": "샤오미 스마트 공기청정기4 컴팩트 48㎡",
-      "productImage": "https://ads-partners.coupang.com/image1/DQ-m43OGtGf2ENIeDRkkD-5SqRrUkz0jsm7Tvl6QTPHCk5Kc4lyBp6xz7Y5tqP8bdrVnUrS-AWA83WGGi3Azi1B6SW-9QafECFQJhWlIUrofynq4rBlM1fhdrLuoEVIojg2DHV8oasl_JzqcjvVUEChCzbIC-yULPfYMb1binthJ7_PA_pX-ZTlqpNYDTSDaNwRVns6xC8KWxzYgloEUSIhVtepjWrglXEwchig6k_fgYVr8SCCFrGjRLBz_2QAKfkJ2Rh165o9cTlEbjp-h_BVt2TbO-7FAbP5fay6KKga_012V_rPau8b6e1TWvBdrhzo_kCIBd6GT0-MpXSSvTJA93wBoh3UDmyDWp5axrmmgSfvyuAncb9MrwdqZkURBKi-WGM8WNtoLT81YLIVmQslLVU9oehYK1_l8BbGG9lhq7xWFcLVkub4kSK0Bno_aEp4aJzXHJh4PrNktj26NyYaBDIPsNVMn2B7CdEg2BkdJ8UETKmVJp8z42-YSlf2i955qBiH_JoD3d5QDChW3MoaqqSE_HsB9tuM=",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7496025056&itemId=19611759123&vendorItemId=86694699389&traceid=V0-153-9f2ec20d49b209cd&requestid=20270101123357770327263147&token=31850C%7CCMG&pt=0&slot=1",
+      "productImage": "https://ads-partners.coupang.com/image1/8XJ2Sj0WqdAoiGDi8ZBbd6G7Y53EfOY57ck_N6_p8zQH92mKn1y74L02uQWBuxrvqSjTSedC--hYYp0YJmcxOaVvhTI2aKKgkUTg0laeolnNUGwTRfEt4oCIvhxOwJsQCIvOdPguAUqD0gUEGzuL2Dl0MnsAv8GPRe1kDmQcr5aQDLEopXvQjdL85B41elXR9SCwyMdNN_nYL2jYLmSGO82jBx-BD8EtdTjpiltWDGCtQ5O-3CmLoB-oop93rRDs60MrsyZLMzgRZDOeaMS-_Y5zNghu9EsfGttJePQGmDwVwy77pDNpRq-5GovW84pxnLDXFfYkBAf5wVThrG_nix_AiiFFjjHFbHVkcUn_RVpK5yfS-GcxV5LBKEt6YuVV_IkUskR_t1Z4LM9IDfwKVXlJrQNNNY5xi92dYFHlfA37lJwheuQ5yjH7mi_L74K9e357OugJX8uJNY_lzLDWJHs7u7JHGKJut15TDifqxQTbg2QBAidXDtz7N78RKDWK_46T_nI6hq3Cq214pRrFMoY4XCKoCAJlhflIAQ==",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=7496025056&itemId=19611759123&vendorItemId=86694699389&traceid=V0-153-9f2ec20d49b209cd&requestid=20270102120728871126344526&token=31850C%7CCMG&pt=0&slot=1",
       "isRocket": true,
       "isFreeShipping": false,
       "currentPrice": 115990,
@@ -241,6 +273,10 @@
         {
           "date": "2027-01-01",
           "price": 115990
+        },
+        {
+          "date": "2027-01-02",
+          "price": 115990
         }
       ]
     },
@@ -251,8 +287,8 @@
       "keyword": "스탠리 퀜처 텀블러",
       "productId": 8734235610,
       "productName": "스탠리 퀜처 프로투어 플립 스트로 887ml 텀블러 호환 내열 빨대세트, 1개",
-      "productImage": "https://ads-partners.coupang.com/image1/w9xO92weOR0I-r3Qw6xzKJFr9lweCHLIJ47zb5SZO8_ZVlBm5ABeh9-xY47dA-6NqkDbN_AQnf3xkBpZzmjC3M4Ra23rDxLQSpJ3Vm_dPn2GHPhrbMi3kq6RV680b3ufsG2rbRm2X-cVk3pEshgcZ5oeOgyiT0JhwMYYvppM5nywXVOtDik1O5rBLoap4MDoA3el9UgSFuI1_QSRYfJcGF_iau80QNl7Eywgv0ft98ARKAjYacqIw2Ouyevg3f89BTy41zqKZNLvXlZEz9VneF73AuYs_SRZYgp9P0k0vdStSCtwM9rb5ilAHuR7ziweDzwj_ZkUrZCinY5nwqpXpLIolEEnNyXedM2dza6U529p9PXHoXwvQ427xpNi40JCZyHNJCmqo99D8lpOvKW0u9vDWXOzen9NHgqkrAi4DIXWOy8jid9xk2_9pqo95ir7fRx6u6Qx_D72vwbX9XTskqjI6kUw0aIfuoQKUO2GpT2YNxY2PBasGAr7oBBA048Bwo4URnMFVKXLJPbkg0rZGBdD8CqR1GqyU7VlsV7VULBKHnywKgcuatF6S3xGay-fm6mONpQzMJy5I-lwhNaafFI=",
-      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=8734235610&itemId=25381598103&vendorItemId=92375611841&traceid=V0-153-2fee016204145f69&clickBeacon=2e63fc70-0594-11f2-98c6-dd59b2f0ddc9%7E3&requestid=20270101123359285044464999&token=31850C%7CCMG&pt=1&slot=1",
+      "productImage": "https://ads-partners.coupang.com/image1/C1qNOpE3plhYk463CyBycqfmpRKSnI3TpO1NVEJ0A2QCohsdaNQt8057QgGZkvV-D7LHcjAlQoWUWLoJ42wMAD35DuZsH9pehq2C-vR8C66Lr6B7XUfIO-J_ZGbdItSWgPEtxDGgjI84xioxVgbXJLKb-CI-5tJwYZDgVbbANIx1iPKxeiiRCNpVg0s_KQgvQQU9ZUDbB74NkOwx4OhdR8CnIgxpKTGiCsgsWo5m8uEO8mU-L_1R4ZpSDweKmDGzmZblos-EOBqr3Cyy3HhJAbg9nwqTjrwROihQoQ6V00XdsZ8M5CUTI9wWtQkk_3b_dyIcRCenijj3EcdwG3pVqhFm1COL_VqXOCbe6p0XwrJNhbJmNVxIh-N0aF7LBm9nfjk_6PSzLz5QX5F_xZS1lYEW_cnqV2xqoVcWzSq9hZlg9WKZGFpz-lOANseQ7yRImDv4dcshOhBHqDqVpyX8yeLm9zY6FAxf7Vh_d8eN2j8TR92NCY1hXbkXmmKOoZPSrk1h3jNS2lxAGk1DG8CVzOsSvMdvz0ya4pTK8reRieykxBoyDcFbx9fCKg6Vnp52KMOfKaNPqF-OxnVaecunUTs=",
+      "productUrl": "https://link.coupang.com/re/AFFSDP?lptag=AF9281240&subid=dadanote&pageKey=8734235610&itemId=25381598103&vendorItemId=92375611841&traceid=V0-153-2fee016204145f69&clickBeacon=a5cb5950-0659-11f2-ba71-fd517bea5a63%7E3&requestid=20270102120730440225900544&token=31850C%7CCMG&pt=1&slot=1",
       "isRocket": true,
       "isFreeShipping": false,
       "currentPrice": 5600,
@@ -267,6 +303,10 @@
         },
         {
           "date": "2027-01-01",
+          "price": 5600
+        },
+        {
+          "date": "2027-01-02",
           "price": 5600
         }
       ]
