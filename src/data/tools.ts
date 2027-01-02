@@ -200,4 +200,15 @@ export const TOOLS: ToolItem[] = [
     coupangGroup: 'finance',
     isNew: true,
   },
+  {
+    slug: 'retirement-gap',
+    href: '/tools/retirement-gap/',
+    category: 'finance',
+    badge: '노후·중위소득',
+    title: '2026 중위소득 위치 & 노후 부족액·국민연금 계산기',
+    shortTitle: '노후 부족액',
+    desc: '2026년 1~5인 가구 기준 중위소득 대비 내 위치와, 국민연금·은퇴 생활비 공백(월 부족액) 및 필요한 은퇴 자산·월 적립금을 계산합니다.',
+    coupangGroup: 'finance',
+    isNew: true,
+  },
 ];

@@ -1,0 +1,404 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
+import CoupangMatched from '../../components/CoupangMatched.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const pageTitle = "2026 중위소득 위치 & 노후 부족액·국민연금 계산기";
+const pageDesc = "2026년 1~5인 가구 기준 중위소득 대비 우리 집 위치와, 국민연금·은퇴 목표 생활비의 공백(월 부족액) 및 이를 메우기 위한 필요 은퇴 자산·월 적립금을 계산합니다.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="calc-page-wrap">
+    <nav class="calc-breadcrumb">
+      <a href="/">홈</a><span class="sep">/</span>
+      <a href="/tools/">계산기</a><span class="sep">/</span>
+      <span class="curr">중위소득 &amp; 노후 부족액</span>
+    </nav>
+
+    <header class="calc-header">
+      <div class="calc-badge"><span class="dot"></span> 2026 기준 중위소득 · 국민연금 공백 시뮬레이션</div>
+      <h1 class="calc-title">2026 중위소득 위치 &amp; 노후 부족액·국민연금 계산기</h1>
+      <p class="calc-subtitle">
+        평균이 아닌 <strong>2026년 기준 중위소득</strong> 대비 우리 집 위치를 먼저 확인하고,
+        <strong>국민연금만으로는 매달 얼마가 부족한지</strong>와 메우기 위한 필요 자산·월 적립금을 계산합니다.
+      </p>
+    </header>
+
+    <div class="preset-bar">
+      <span class="preset-label">빠른 프리셋</span>
+      <button type="button" class="preset-btn" data-preset="family3">40대 외벌이 3인 (월 450만)</button>
+      <button type="button" class="preset-btn" data-preset="family4">40대 맞벌이 4인 (월 700만)</button>
+      <button type="button" class="preset-btn" data-preset="single">1인 가구 직장인 (월 350만)</button>
+    </div>
+
+    <section class="calc-card">
+      <h2 class="panel-title">1. 현재 소득 &amp; 가구 정보</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="household">가구원 수 (2026 기준 중위소득)</label>
+          <select id="household" class="h-select">
+            <option value="1">1인 가구 (2,564,238원)</option>
+            <option value="2">2인 가구 (4,199,292원)</option>
+            <option value="3" selected>3인 가구 (5,359,036원)</option>
+            <option value="4">4인 가구 (6,494,738원)</option>
+            <option value="5">5인 가구 (7,556,719원)</option>
+          </select>
+        </div>
+        <div class="form-item">
+          <label for="monthly-income">우리 집 월 소득 (세전 합계)</label>
+          <div class="unit-box">
+            <input type="text" id="monthly-income" class="h-input" value="450" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="current-age">현재 만 나이</label>
+          <div class="unit-box">
+            <input type="number" id="current-age" class="h-input" value="43" min="20" max="75" step="1" />
+            <span class="unit">세</span>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="retire-age">은퇴 (연금 개시) 목표 나이</label>
+          <div class="unit-box">
+            <input type="number" id="retire-age" class="h-input" value="65" min="50" max="80" step="1" />
+            <span class="unit">세</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="panel-title mt-24">2. 은퇴 후 연금·생활비 &amp; 수익률</h2>
+      <div class="input-grid">
+        <div class="form-item">
+          <label for="nps-monthly">예상 국민연금 월 수령액</label>
+          <div class="unit-box">
+            <input type="text" id="nps-monthly" class="h-input" value="105" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="mini-chip" data-set-nps="88">월300·30년 → 88만</button>
+            <button type="button" class="mini-chip" data-set-nps="103">월400·30년 → 103만</button>
+            <button type="button" class="mini-chip" data-set-nps="118">월500·30년 → 118만</button>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="target-living">은퇴 후 월 목표 생활비</label>
+          <div class="unit-box">
+            <input type="text" id="target-living" class="h-input" value="280" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="mini-chip" data-set-living="250">부부 최소 250만</button>
+            <button type="button" class="mini-chip" data-set-living="340">부부 적정 340만</button>
+            <button type="button" class="mini-chip" data-set-living="200">1인 200만</button>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="extra-cash">기타 월 현금흐름 (퇴직·개인연금 + 부수입)</label>
+          <div class="unit-box">
+            <input type="text" id="extra-cash" class="h-input" value="0" inputmode="numeric" />
+            <span class="unit">만원</span>
+          </div>
+          <span class="hint">블로그·콘텐츠·배당 등 은퇴 후에도 기대하는 월 현금흐름</span>
+        </div>
+        <div class="form-item two-col-inline">
+          <div class="sub-field">
+            <label for="expected-return">은퇴 전 연 수익률</label>
+            <div class="unit-box">
+              <input type="number" id="expected-return" class="h-input" value="5.0" min="0" max="20" step="0.5" />
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="sub-field">
+            <label for="retire-years">은퇴 후 예상 기간</label>
+            <div class="unit-box">
+              <input type="number" id="retire-years" class="h-input" value="25" min="5" max="45" step="1" />
+              <span class="unit">년</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-grid">
+      <div class="result-card">
+        <span class="res-eyebrow">2026 기준 중위소득 대비 내 위치</span>
+        <div class="res-main" id="out-median-pct">중위소득 0%</div>
+        <div class="res-badge" id="out-median-badge">구간 계산 중</div>
+        <ul class="res-rows">
+          <li><span>2026 기준 중위소득 (100%)</span><strong id="out-median-base">0원</strong></li>
+          <li><span>우리 집 월 소득</span><strong id="out-my-income">0원</strong></li>
+          <li><span>중위소득 대비 차액</span><strong id="out-median-diff">0원</strong></li>
+          <li><span>은퇴까지 남은 기간</span><strong id="out-years-left">0년</strong></li>
+        </ul>
+      </div>
+
+      <div class="result-card primary">
+        <span class="res-eyebrow">은퇴 후 매달 부족한 금액 (월 공백)</span>
+        <div class="res-main accent" id="out-monthly-gap">0원</div>
+        <div class="res-badge" id="out-gap-badge">계산 중</div>
+        <ul class="res-rows">
+          <li><span>예상 월 현금흐름 (국민연금+기타)</span><strong id="out-retire-in">0원</strong></li>
+          <li><span>은퇴 기간 단순 누적 부족액</span><strong id="out-total-gap">0원</strong></li>
+          <li><span>필요 은퇴 목돈 (연 4.5% 인출 가정)</span><strong id="out-needed-asset">0원</strong></li>
+          <li><span>지금부터 필요한 월 적립금</span><strong id="out-needed-save">0원</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="effect-banner" id="out-side-effect">
+      월 50만원 부수입만 보태도 필요한 은퇴 목돈이 약 1.33억원 줄어듭니다.
+    </section>
+
+    <section class="info-card">
+      <h2>2026년 기준 중위소득표 &amp; FAQ</h2>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <thead>
+            <tr><th>가구원 수</th><th>중위소득 100%</th><th>중위소득 50%</th><th>중위소득 150%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1인 가구</td><td>2,564,238원</td><td>1,282,119원</td><td>3,846,357원</td></tr>
+            <tr><td>2인 가구</td><td>4,199,292원</td><td>2,099,646원</td><td>6,298,938원</td></tr>
+            <tr><td>3인 가구</td><td>5,359,036원</td><td>2,679,518원</td><td>8,038,554원</td></tr>
+            <tr><td>4인 가구</td><td>6,494,738원</td><td>3,247,369원</td><td>9,742,107원</td></tr>
+            <tr><td>5인 가구</td><td>7,556,719원</td><td>3,778,360원</td><td>11,335,079원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 왜 평균 소득 대신 기준 중위소득과 비교하나요?</summary>
+          <p>평균은 일부 고소득층이 수치를 끌어올려 현실 체감과 차이가 큽니다. 기준 중위소득은 전체 가구를 소득 순으로 줄 세웠을 때 한가운데 값으로, 복지·지원 기준과 내 실질 위치를 가늠할 때 더 정확합니다.</p>
+        </details>
+        <details>
+          <summary>Q. 필요 은퇴 목돈(연 4.5% 인출 가정)은 어떻게 계산하나요?</summary>
+          <p>원금을 크게 훼손하지 않으면서 배당·이자·연금 자산에서 연 4.5%를 꺼내 쓴다고 가정해 <code>월 부족액 × 12 ÷ 0.045</code>로 역산한 참고치입니다.</p>
+        </details>
+        <details>
+          <summary>Q. 내 정확한 국민연금 예상 수령액은 어디서 확인하나요?</summary>
+          <p>국민연금공단 홈페이지나 '내 곁에 국민연금' 앱에서 현재까지 납부한 이력과 향후 납부 예상액 기준 만 65세 월 수령액을 바로 조회할 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <CoupangMatched group="finance" />
+    <CoupangBanner />
+    <RelatedTools currentSlug="retirement-gap" />
+  </div>
+</Layout>
+
+<script>
+  const MEDIAN_2026: Record<number, number> = {
+    1: 2_564_238,
+    2: 4_199_292,
+    3: 5_359_036,
+    4: 6_494_738,
+    5: 7_556_719,
+  };
+
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLElement;
+  const parseNum = (v: string) => Math.max(0, Number(String(v).replace(/[^0-9.]/g, '')) || 0);
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+  const fmtEok = (won: number) => {
+    if (won <= 0) return '0원';
+    if (won >= 100_000_000) return `약 ${(won / 100_000_000).toFixed(2)}억원`;
+    return `약 ${Math.round(won / 10_000).toLocaleString('ko-KR')}만원`;
+  };
+
+  function update() {
+    const household = Number(($('household') as HTMLSelectElement).value) || 3;
+    const medianBase = MEDIAN_2026[household] || MEDIAN_2026[3];
+    const incomeWon = parseNum(($('monthly-income') as HTMLInputElement).value) * 10_000;
+    const currentAge = Math.max(18, Number(($('current-age') as HTMLInputElement).value) || 43);
+    const retireAge = Math.max(currentAge + 1, Number(($('retire-age') as HTMLInputElement).value) || 65);
+    const yearsLeft = Math.max(1, retireAge - currentAge);
+
+    const npsWon = parseNum(($('nps-monthly') as HTMLInputElement).value) * 10_000;
+    const targetLivingWon = parseNum(($('target-living') as HTMLInputElement).value) * 10_000;
+    const extraCashWon = parseNum(($('extra-cash') as HTMLInputElement).value) * 10_000;
+    const annualReturn = Math.max(0, Number(($('expected-return') as HTMLInputElement).value) || 0) / 100;
+    const retireYears = Math.max(1, Number(($('retire-years') as HTMLInputElement).value) || 25);
+
+    // 1. 중위소득 대비 위치
+    const pct = (incomeWon / medianBase) * 100;
+    const diffMedian = incomeWon - medianBase;
+    $('out-median-pct').textContent = `중위소득 ${pct.toFixed(1)}%`;
+    $('out-median-base').textContent = fmt(medianBase);
+    $('out-my-income').textContent = fmt(incomeWon);
+    $('out-median-diff').textContent = diffMedian >= 0 ? `+${fmt(diffMedian)}` : `-${fmt(Math.abs(diffMedian))}`;
+    $('out-years-left').textContent = `${yearsLeft}년`;
+
+    const mBadge = $('out-median-badge');
+    if (pct < 100) {
+      mBadge.textContent = '기준 중위소득 100% 미만';
+      mBadge.className = 'res-badge warn';
+    } else if (pct < 150) {
+      mBadge.textContent = '기준 중위소득 100~150% 구간';
+      mBadge.className = 'res-badge blue';
+    } else {
+      mBadge.textContent = '기준 중위소득 150% 이상';
+      mBadge.className = 'res-badge green';
+    }
+
+    // 2. 노후 부족액 & 필요 자산 & 월 적립금
+    const retireIn = npsWon + extraCashWon;
+    const monthlyGap = Math.max(0, targetLivingWon - retireIn);
+    const totalGap = monthlyGap * 12 * retireYears;
+    const neededAsset = monthlyGap > 0 ? (monthlyGap * 12) / 0.045 : 0;
+
+    const monthsLeft = yearsLeft * 12;
+    let neededMonthlySave = 0;
+    if (neededAsset > 0) {
+      const r = annualReturn / 12;
+      if (r === 0) neededMonthlySave = neededAsset / monthsLeft;
+      else neededMonthlySave = neededAsset * (r / (Math.pow(1 + r, monthsLeft) - 1));
+    }
+
+    $('out-monthly-gap').textContent = monthlyGap > 0 ? fmt(monthlyGap) : '0원';
+    $('out-retire-in').textContent = fmt(retireIn);
+    $('out-total-gap').textContent = fmtEok(totalGap);
+    $('out-needed-asset').textContent = fmtEok(neededAsset);
+    $('out-needed-save').textContent = neededMonthlySave > 0 ? `월 ${fmt(neededMonthlySave)}` : '월 0원';
+
+    const gBadge = $('out-gap-badge');
+    if (monthlyGap === 0) {
+      gBadge.textContent = '목표 생활비 방어 완료!';
+      gBadge.className = 'res-badge green';
+    } else {
+      gBadge.textContent = `${retireYears}년간 매월 부족 예상`;
+      gBadge.className = 'res-badge warn';
+    }
+
+    // 3. 부수입·현금흐름 효과 하이라이트
+    const effectEl = $('out-side-effect');
+    if (extraCashWon > 0) {
+      const savedAsset = (extraCashWon * 12) / 0.045;
+      effectEl.innerHTML = `월 <strong>${fmt(extraCashWon)}</strong> 추가 현금흐름 덕분에 필요한 은퇴 목돈이 <strong>${fmtEok(savedAsset)}</strong> 줄었습니다!`;
+      effectEl.className = 'effect-banner active';
+    } else {
+      const sampleSaved = (500_000 * 12) / 0.045;
+      effectEl.innerHTML = `💡 팁: 은퇴 후 <strong>월 50만원</strong> 부수입·개인연금만 보태도 필요한 은퇴 목돈이 <strong>${fmtEok(sampleSaved)}</strong> 줄어듭니다.`;
+      effectEl.className = 'effect-banner';
+    }
+  }
+
+  ['monthly-income', 'nps-monthly', 'target-living', 'extra-cash'].forEach((id) => {
+    const el = $(id) as HTMLInputElement;
+    el.addEventListener('input', update);
+    el.addEventListener('blur', () => {
+      const v = parseNum(el.value);
+      el.value = v ? v.toLocaleString('ko-KR') : '0';
+    });
+  });
+
+  ['household', 'current-age', 'retire-age', 'expected-return', 'retire-years'].forEach((id) => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-nps]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ($('nps-monthly') as HTMLInputElement).value = btn.dataset.setNps || '105';
+      update();
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-set-living]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ($('target-living') as HTMLInputElement).value = btn.dataset.setLiving || '280';
+      update();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setP = (hh: string, inc: number, age: number, nps: number, liv: number) => {
+        ($('household') as HTMLSelectElement).value = hh;
+        ($('monthly-income') as HTMLInputElement).value = inc.toLocaleString('ko-KR');
+        ($('current-age') as HTMLInputElement).value = String(age);
+        ($('retire-age') as HTMLInputElement).value = '65';
+        ($('nps-monthly') as HTMLInputElement).value = String(nps);
+        ($('target-living') as HTMLInputElement).value = String(liv);
+        ($('extra-cash') as HTMLInputElement).value = '0';
+        update();
+      };
+      if (p === 'family3') setP('3', 450, 43, 105, 280);
+      if (p === 'family4') setP('4', 700, 44, 170, 340);
+      if (p === 'single') setP('1', 350, 40, 85, 200);
+    });
+  });
+
+  update();
+</script>
+
+<style>
+.calc-page-wrap { max-width: 940px; margin: 0 auto; padding: 36px 24px 96px; }
+.calc-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.calc-breadcrumb a:hover { color: var(--ink); }
+.calc-breadcrumb .sep { opacity: .4; }
+.calc-breadcrumb .curr { color: var(--ink); font-weight: 600; }
+.calc-header { margin-bottom: 24px; }
+.calc-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; margin-bottom: 12px; }
+.calc-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.calc-title { font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.025em; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+.calc-subtitle { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.preset-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.preset-btn { appearance: none; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 9999px; cursor: pointer; transition: all .15s; }
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+.calc-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(25, 31, 40, .03); }
+.panel-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.mt-24 { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .input-grid, .result-grid, .two-col-inline { grid-template-columns: 1fr; } }
+.form-item { display: flex; flex-direction: column; gap: 6px; }
+.form-item label, .sub-field label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.two-col-inline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.sub-field { display: flex; flex-direction: column; gap: 6px; }
+.hint { font-size: 11.5px; color: var(--muted); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.mini-chip {
+  appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2);
+  font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; cursor: pointer;
+}
+.mini-chip:hover { border-color: var(--accent); color: var(--accent); }
+.unit-box { position: relative; display: flex; align-items: center; }
+.unit-box .unit { position: absolute; right: 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+.h-input, .h-select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 14.5px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.unit-box .h-input { padding-right: 46px; }
+.h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); background: #fff; }
+.result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 16px; }
+.result-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.result-card.primary { border: 2px solid var(--accent); box-shadow: 0 8px 24px rgba(37, 99, 235, .08); }
+.res-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.res-main { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+.res-main.accent { color: var(--accent); }
+.res-badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 9999px; margin-bottom: 14px; background: var(--accent-soft); color: var(--accent); }
+.res-badge.green { background: #dcfce7; color: #166534; }
+.res-badge.warn { background: #fee2e2; color: #b91c1c; }
+.res-badge.blue { background: var(--accent-soft); color: var(--accent); }
+.res-rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.res-rows li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; gap: 8px; }
+.res-rows li:last-child { border-bottom: none; }
+.res-rows span { color: var(--ink-2); }
+.res-rows strong { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.effect-banner {
+  background: var(--bg-elev); border: 1px dashed var(--accent); border-radius: 12px;
+  padding: 14px 18px; margin-bottom: 24px; font-size: 14px; line-height: 1.6;
+  color: var(--ink-2); text-align: center;
+}
+.effect-banner.active { background: #dcfce7; border-color: #16a34a; border-style: solid; color: #166534; }
+.info-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.info-card h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.table-wrap { overflow-x: auto; margin-bottom: 16px; }
+.rate-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rate-table th, .rate-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rate-table th { background: var(--bg); font-weight: 700; color: var(--ink); }
+.faq-list details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.faq-list p { margin-top: 8px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.faq-list code { background: var(--bg); padding: 2px 6px; border-radius: 4px; font-family: var(--mono); font-size: 12.5px; }
+</style>
